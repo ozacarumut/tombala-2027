@@ -1,7 +1,7 @@
 /* Görsel efektler: kar, konfeti, havai fişek. Sadece gerektiğinde çalışır. */
 (function () {
   var FX = (window.FX = {});
-  var COLORS = ['#f04a3c', '#f58a1f', '#ffd23f', '#9bd13d', '#1fa37a', '#22b6c8', '#4b86f5', '#8b55d9', '#ee5aa6', '#ffffff'];
+  var COLORS = ['#FF6969', '#FFF5E1', '#C80036', '#ffffff', '#FF6969', '#FFF5E1'];
   function fit(c) { c.width = c.clientWidth || window.innerWidth; c.height = c.clientHeight || window.innerHeight; }
   function reduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
@@ -69,13 +69,13 @@
   FX.fireworks = function (canvas) {
     var ctx = canvas.getContext('2d'), rockets = [], sparks = [], raf = 0, running = false, next = 0;
     function launch() {
-      rockets.push({ x: canvas.width * (0.15 + Math.random() * 0.7), y: canvas.height + 10, vy: -(canvas.height * (0.011 + Math.random() * 0.004)), top: canvas.height * (0.15 + Math.random() * 0.35), c: COLORS[(Math.random() * 9) | 0] });
+      rockets.push({ x: canvas.width * (0.15 + Math.random() * 0.7), y: canvas.height + 10, vy: -(canvas.height * (0.011 + Math.random() * 0.004)), top: canvas.height * (0.15 + Math.random() * 0.35), c: COLORS[(Math.random() * COLORS.length) | 0] });
     }
     function boom(r) {
       var n = 70 + ((Math.random() * 40) | 0);
       for (var i = 0; i < n; i++) {
         var a = Math.random() * 6.283, s = 1.5 + Math.random() * (canvas.height * 0.006);
-        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: Math.random() < 0.25 ? '#ffd23f' : r.c });
+        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: Math.random() < 0.25 ? '#FFF5E1' : r.c });
       }
     }
     function tick() {

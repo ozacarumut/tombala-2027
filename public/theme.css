@@ -13,17 +13,20 @@
 }
 
 :root {
-  --gece: #131a63;
-  --gece2: #0c1146;
-  --gece3: #232d8f;
-  --kagit: #fffdf4;
-  --murekkep: #0f1550;
-  --altin: #ffcf3f;
-  --altin2: #e5a50a;
-  --kirmizi: #f04a3c;
-  --yesil: #1fa37a;
-  --d0: #f04a3c; --d1: #f58a1f; --d2: #ffd23f; --d3: #9bd13d; --d4: #1fa37a;
-  --d5: #22b6c8; --d6: #4b86f5; --d7: #8b55d9; --d8: #ee5aa6;
+  /* Palet: lacivert, nar kırmızısı, mercan, krem (+ beyaz). Çok renk sadece kartlarda. */
+  --lacivert: #0C1844;
+  --nar: #C80036;
+  --mercan: #FF6969;
+  --krem: #FFF5E1;
+  --gece: #0C1844;
+  --gece2: #0C1844;
+  --gece3: #0C1844;
+  --kagit: #FFF5E1;
+  --murekkep: #0C1844;
+  --altin: #FF6969;
+  --altin2: #C80036;
+  --kirmizi: #C80036;
+  --yesil: #FF6969;
   --slab: "Slab", "Rockwell", "Georgia", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -35,8 +38,8 @@ body {
   color: #fff;
   background: var(--gece);
   background-image:
-    radial-gradient(ellipse at 18% 0%, #2a35b0 0%, rgba(42, 53, 176, 0) 55%),
-    radial-gradient(ellipse at 90% 100%, #1a2390 0%, rgba(26, 35, 144, 0) 50%);
+    radial-gradient(ellipse at 14% 0%, rgba(200, 0, 54, .5) 0%, rgba(200, 0, 54, 0) 55%),
+    radial-gradient(ellipse at 92% 100%, rgba(255, 105, 105, .2) 0%, rgba(255, 105, 105, 0) 55%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -56,8 +59,8 @@ body {
 }
 .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--murekkep); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn.red { background: var(--kirmizi); color: #fff; }
-.btn.green { background: #6fdc9f; }
+.btn.red { background: var(--nar); color: #fff; }
+.btn.green { background: var(--mercan); }
 .btn.paper { background: var(--kagit); }
 .btn.small { font-size: 14px; padding: 8px 12px; border-radius: 11px; box-shadow: 0 3px 0 var(--murekkep); }
 .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -69,13 +72,25 @@ body {
 }
 .pill.gold { background: var(--altin); color: var(--murekkep); border-color: var(--murekkep); }
 
-/* 2027 rozeti: altın, sert gölgeli */
+/* 2027 rozeti: mercan, nar gölgeli */
 .yil {
   font-family: var(--slab); color: var(--altin);
-  text-shadow: 0 .045em 0 var(--murekkep), 0 .09em 0 rgba(0, 0, 0, .25);
+  text-shadow: 0 .045em 0 var(--nar), 0 .09em 0 rgba(0, 0, 0, .3);
   letter-spacing: .02em; line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ortak açılır liste (ses seçimi, hız vb.) */
+.secim { width: 100%; font: 700 16px var(--sans); color: var(--murekkep); background: var(--kagit); border: 3px solid var(--murekkep); border-radius: 12px; padding: 9px 10px; }
+.secim.kucuk { font-size: 14px; padding: 6px 8px; }
+
+/* süs grafikleri (SVG) */
+.sus { display: block; pointer-events: none; }
+.sus svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.parilti { animation: parilti 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.parilti.b { animation-delay: .8s; }
+.parilti.c { animation-delay: 1.5s; }
+@keyframes parilti { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }

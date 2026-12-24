@@ -44,6 +44,17 @@ TV'de uzun adres yazmak zorsa: adresi telefonundan kendine mesajla gönder ve TV
 - **Oyundan bir gün önce bir deneme oyunu oyna.** Sonra host panelinde **Her şeyi sıfırla**'ya bas.
 - **PIN'i kimseye verme.** PIN'i yanlış girme sınırı var: aynı yerden 10 yanlış denemeden sonra birkaç dakika beklemek gerekir.
 
+## Siteyi güncellemek istersen
+
+Yeni sürümün dosyalarını GitHub'daki depona yükleyince Render kendiliğinden yeniden yayınlar:
+
+1. Yeni zip'i aç. GitHub'da `tombala-2027` deposunu aç, **Add file > Upload files**'a bas.
+2. Klasörün **içindeki her şeyi** (Cmd+A ile seç) pencereye sürükle. Aynı adlı dosyalar yenisiyle değişir. Klasörün kendisini değil içindekileri yükle.
+3. Aşağıda **Commit changes**'e bas.
+4. Render 2-4 dakika içinde yeniden yayınlar. Kendiliğinden başlamazsa Render'da servise gir, **Manual Deploy > Deploy latest commit**'e bas. **Live** yazınca hazır.
+
+Not: Yeniden yayınlama sunucuyu yeniden başlatır, o sırada devam eden oyun silinir. `PIN` ayarın korunur. Güncellemeyi oyundan önce yap.
+
 ## Olmazsa
 
 - **Render'da "Deploy failed" yazıyor:** Servise tıkla, **Logs**'a bak. Son satırların ekran görüntüsünü bana at.

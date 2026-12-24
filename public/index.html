@@ -11,7 +11,18 @@ body { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
 #sayfa { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 14px 40px; }
 
 /* ---- üst çubuk ---- */
-#ust { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 14px 8px; margin: 0 -14px; background: rgba(19, 26, 99, .94); border-bottom: 3px solid var(--murekkep); }
+#ustKap { position: sticky; top: 0; z-index: 20; margin: 0 -14px; background: #0C1844; border-bottom: 3px solid var(--nar); }
+#ust { display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 14px 8px; }
+#bakiye { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 8px; border-top: 2px solid rgba(255, 245, 225, .18); background: #1a2958; }
+#bakiye .bNo { font-family: var(--slab); font-size: 25px; line-height: 1; color: var(--kagit); }
+#bakiye .bNo small { display: block; font-family: var(--sans); font-weight: 800; font-size: 11px; opacity: .8; margin-bottom: 2px; }
+#bakiye.eksi .bNo { color: var(--mercan); }
+#bakiye .bDet { display: flex; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+#bakiye .bDet span { font-weight: 800; font-size: 12px; margin: 2px 0 2px 6px; padding: 3px 8px; border-radius: 99px; background: rgba(255, 245, 225, .14); white-space: nowrap; }
+#bakiye .bDet span.art { background: var(--mercan); color: var(--murekkep); }
+#bakiye .bDet span.eks { background: var(--nar); color: #fff; }
+#girland { height: 30px; margin: 0 -14px; }
+#girland svg { width: 100%; height: 100%; display: block; }
 .marka { display: flex; align-items: center; font-family: var(--slab); font-size: 17px; flex: none; white-space: nowrap; }
 .marka .agac { width: 26px; height: 34px; margin-right: 8px; }
 .marka .agac svg { width: 100%; height: 100%; overflow: visible; display: block; }
@@ -31,17 +42,20 @@ body { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
 #baglanti { position: fixed; z-index: 40; left: 50%; top: 64px; transform: translateX(-50%); background: var(--kirmizi); border: 2px solid var(--murekkep); border-radius: 99px; font-weight: 800; font-size: 14px; padding: 6px 14px; }
 
 /* ---- katılma ---- */
-#giris { text-align: center; padding-top: 34px; }
+#giris { text-align: center; padding-top: 14px; position: relative; }
 #giris .yil { font-size: 29vw; display: block; text-align: center; }
 @media (min-width: 560px) { #giris .yil { font-size: 130px; } }
 #giris h1 { font-family: var(--slab); font-weight: 400; font-size: 34px; margin: 8px 0 4px; line-height: 1.05; }
 #giris p { margin: 0 0 22px; opacity: .85; }
-#giris .agacBuyuk { width: 70px; height: 92px; margin: 0 auto 4px; }
-#giris .agacBuyuk svg { width: 100%; height: 100%; overflow: visible; }
+#giris .sahne { position: relative; height: 128px; margin: 0 auto; width: 100%; max-width: 330px; }
+#giris .sahne .fis { position: absolute; left: 0; top: -6px; width: 100%; height: 150px; opacity: .6; }
+#giris .sahne .kadeh { position: absolute; left: 50%; top: 10px; width: 150px; height: 116px; margin-left: -75px; }
+#giris .bakAlan { margin-top: 12px; }
+#giris .bakNot { font-size: 13px; opacity: .85; margin-top: 6px; }
 .alan { width: 100%; font: 800 22px var(--sans); text-align: center; color: var(--murekkep); background: var(--kagit); border: 3px solid var(--murekkep); border-radius: 14px; padding: 14px; box-shadow: 0 5px 0 var(--murekkep); }
-.alan::placeholder { color: #8a8fb8; font-weight: 700; }
+.alan::placeholder { color: rgba(12, 24, 68, .5); font-weight: 700; }
 #giris .btn { width: 100%; margin-top: 18px; font-size: 20px; padding: 15px; }
-.hata { color: #ffd1cc; font-weight: 800; min-height: 22px; margin-top: 12px; }
+.hata { color: var(--mercan); font-weight: 800; min-height: 22px; margin-top: 12px; }
 
 /* ---- genel bölümler ---- */
 section { margin-top: 16px; }
@@ -59,24 +73,24 @@ h2 { font-family: var(--slab); font-weight: 400; font-size: 22px; margin: 0 0 8p
 .kBas small { font-family: var(--sans); font-weight: 800; font-size: 13px; background: rgba(15, 21, 80, .35); border-radius: 99px; padding: 2px 10px; }
 .kGrid { display: grid; grid-template-columns: repeat(9, 1fr); padding: 8px; }
 .h, .n { aspect-ratio: 1 / 1.08; border: 1.5px solid rgba(15, 21, 80, .35); margin: -.75px; display: flex; align-items: center; justify-content: center; position: relative; }
-.h { background: repeating-linear-gradient(135deg, rgba(15, 21, 80, .07) 0 5px, rgba(15, 21, 80, .02) 5px 10px); }
+.h { background: repeating-linear-gradient(135deg, rgba(12, 24, 68, .1) 0 5px, rgba(12, 24, 68, .03) 5px 10px); }
 .n { font-family: var(--slab); font-size: clamp(15px, 5.1vw, 24px); background: #fff; }
 .n span { position: relative; z-index: 1; }
 .n.is { color: #fff; }
 .n.is::before { content: ""; position: absolute; left: 7%; top: 7%; right: 7%; bottom: 7%; border-radius: 50%; background: var(--k); border: 2px solid var(--murekkep); z-index: 0; }
-.n.tam::before { background: var(--altin); }
-.n.tam { color: var(--murekkep); }
+.n.tam::before { background: var(--murekkep); }
+.n.tam { color: var(--kagit); }
 .n.yeni::before { animation: don .6s cubic-bezier(.2, 1.5, .4, 1); }
 .n.bekle { cursor: pointer; animation: bekle 1s ease-in-out infinite; }
 @keyframes don { 0% { transform: scale(.2) rotate(-90deg); } 100% { transform: scale(1) rotate(0); } }
-@keyframes bekle { 50% { background: #ffe98a; } }
-.kAlt { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-top: 3px solid var(--murekkep); background: #f4efe0; }
+@keyframes bekle { 50% { background: rgba(255, 105, 105, .55); } }
+.kAlt { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-top: 3px solid var(--murekkep); background: var(--kagit); }
 .kAlt .btn { padding: 8px 14px; font-size: 14px; box-shadow: 0 3px 0 var(--murekkep); }
 .kAlt span { font-weight: 800; font-size: 14px; }
 
 /* ---- çekiliş paneli ---- */
-#panel { position: sticky; top: calc(53px + env(safe-area-inset-top)); z-index: 15; margin: 0 -14px; padding: 10px 14px; background: rgba(19, 26, 99, .96); border-bottom: 3px solid var(--murekkep); display: flex; align-items: center; cursor: pointer; }
-.top { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 4px solid var(--murekkep); box-shadow: 0 5px 0 var(--murekkep); display: flex; align-items: center; justify-content: center; position: relative; background: #8b55d9; }
+#panel { position: sticky; top: var(--ustH, 53px); z-index: 15; margin: 0 -14px; padding: 10px 14px; background: #0C1844; border-bottom: 3px solid var(--nar); display: flex; align-items: center; cursor: pointer; }
+.top { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 4px solid var(--murekkep); box-shadow: 0 5px 0 var(--murekkep); display: flex; align-items: center; justify-content: center; position: relative; background: var(--nar); }
 .top .ic { width: 74%; height: 74%; border-radius: 50%; background: var(--kagit); border: 3px solid var(--murekkep); display: flex; align-items: center; justify-content: center; font-family: var(--slab); font-size: 38px; color: var(--murekkep); line-height: 1; }
 .top.pop { animation: pop .7s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes pop { 0% { transform: scale(.4) rotate(-25deg); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
@@ -95,7 +109,7 @@ h2 { font-family: var(--slab); font-weight: 400; font-size: 22px; margin: 0 0 8p
 .odul .e { font-weight: 900; font-size: 12px; }
 .odul .t { font-family: var(--slab); font-size: 19px; line-height: 1.1; margin: 2px 0; }
 .odul .a { font-weight: 800; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.odul.sirada { border-color: var(--altin2); box-shadow: 0 4px 0 var(--murekkep), 0 0 0 3px var(--altin); }
+.odul.sirada { border-color: var(--nar); box-shadow: 0 4px 0 var(--murekkep), 0 0 0 3px var(--altin); }
 .odul.kazanildi { background: var(--altin); }
 
 /* ---- tahta ---- */
@@ -110,16 +124,16 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
 .anahtar { display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
 .anahtar input { width: 52px; height: 30px; appearance: none; -webkit-appearance: none; background: rgba(255, 255, 255, .25); border-radius: 99px; border: 2px solid var(--murekkep); position: relative; cursor: pointer; transition: background .15s; }
 .anahtar input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--murekkep); transition: left .15s; }
-.anahtar input:checked { background: #6fdc9f; }
+.anahtar input:checked { background: var(--mercan); }
 .anahtar input:checked::after { left: 24px; }
 
 /* ---- katman: kutlama ve dev sayı ---- */
 #katman { position: fixed; z-index: 60; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
 #katman canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .kIc { position: relative; z-index: 2; width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; }
-.kIc .ba { font-family: var(--slab); font-size: 15vw; line-height: 1; color: var(--altin); text-shadow: 0 5px 0 var(--murekkep); max-width: 100%; }
+.kIc .ba { font-family: var(--slab); font-size: 15vw; line-height: 1; color: var(--kagit); text-shadow: 0 5px 0 var(--murekkep); max-width: 100%; }
 .kIc .is { font-family: var(--slab); font-size: 10vw; line-height: 1.08; margin-top: 12px; text-shadow: 0 4px 0 var(--murekkep); overflow-wrap: anywhere; }
-.kIc .tu { font-family: var(--slab); font-size: 14vw; margin-top: 12px; color: var(--altin); text-shadow: 0 5px 0 var(--murekkep); }
+.kIc .tu { font-family: var(--slab); font-size: 14vw; margin-top: 12px; color: var(--kagit); text-shadow: 0 5px 0 var(--murekkep); }
 .kIc .ek { font-weight: 800; font-size: 18px; margin-top: 10px; }
 .kIc .hd { margin-top: 12px; background: var(--kagit); color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 99px; padding: 8px 18px; font-weight: 800; }
 .kIc .btn { margin-top: 24px; min-width: 180px; }
@@ -130,35 +144,60 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
 .kIc .sd { font-size: 22px; font-weight: 800; line-height: 1.3; margin-top: 10px; }
 #dev .top { width: 72vmin; height: 72vmin; border-width: 1.6vmin; box-shadow: 0 2vmin 0 var(--murekkep); }
 #dev .top .ic { font-size: 27vmin; border-width: 1.2vmin; }
-#dev .kel { font-family: var(--slab); font-size: 7vmin; margin-top: 3vmin; color: var(--altin); }
+#dev .kel { font-family: var(--slab); font-size: 7vmin; margin-top: 3vmin; color: var(--kagit); }
 #dev .kap { margin-top: 3vmin; opacity: .8; font-weight: 800; }
 .durum { text-align: center; padding: 22px 8px; }
+.durum .kadeh { width: 150px; height: 116px; margin: 0 auto 6px; }
+.durum .kadeh svg { width: 100%; height: 100%; }
+
+/* ---- işaretleme seçimi ---- */
+.ikili { display: flex; background: rgba(255, 245, 225, .1); border: 2px solid rgba(255, 245, 225, .28); border-radius: 14px; padding: 4px; }
+.ikili button { flex: 1; font: 800 14px var(--sans); color: var(--kagit); background: transparent; border: 0; border-radius: 10px; padding: 9px 6px; cursor: pointer; }
+.ikili button.on { background: var(--mercan); color: var(--murekkep); }
+.ikiliBas { font-weight: 800; font-size: 13px; margin: 0 0 6px 2px; opacity: .9; }
+
+/* ---- çekiliş düğmesi (sayıyı çeken oyuncu) ---- */
+#cekBar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(12, 24, 68, .97); border-top: 3px solid var(--nar); }
+#cekBar .in { max-width: 520px; margin: 0 auto; }
+#cekBtn { width: 100%; font-size: 26px; padding: 16px; }
+#cekBar .alt { text-align: center; font-weight: 800; font-size: 13px; margin-top: 8px; opacity: .85; }
+body.ceken #sayfa { padding-bottom: 130px; }
+#sesAyar { margin-top: 16px; }
+#sesAyar .ic { padding: 12px 4px 0; }
 .durum .yil { font-size: 70px; }
 </style>
 </head>
 <body>
 <canvas id="kar"></canvas>
 <div id="sayfa">
-  <header id="ust">
-    <div class="marka"><span class="agac" id="agac"></span><span>Tombala<b>2027</b></span></div>
-    <div id="ustSag"><button class="btn small paper" id="sesBtn" type="button"></button><span class="pill gold hide" id="ben"></span></div>
-  </header>
+  <div id="ustKap">
+    <header id="ust">
+      <div class="marka"><span class="agac" id="agac"></span><span>Tombala<b>2027</b></span></div>
+      <div id="ustSag"><button class="btn small paper" id="sesBtn" type="button"></button><span class="pill gold hide" id="ben"></span></div>
+    </header>
+    <div id="bakiye" class="hide"></div>
+  </div>
+  <div class="sus" id="girland"></div>
   <div id="baglanti" class="hide">Bağlantı koptu, yeniden deneniyor…</div>
 
   <div id="giris" class="hide">
-    <div class="agacBuyuk" id="agacB"></div>
+    <div class="sahne"><div class="fis sus" id="fis"></div><div class="kadeh sus" id="kadeh"></div></div>
     <div class="yil">2027</div>
     <h1>Yılbaşı Tombalası</h1>
-    <p id="girisNot">Adını yaz, kartını seç, oyuna katıl.</p>
+    <p id="girisNot">Adını ve giriş bakiyeni yaz, kartını seç, oyuna katıl.</p>
     <form id="girisForm" autocomplete="off">
       <input class="alan" id="isim" maxlength="14" placeholder="Adın" aria-label="Adın" autocomplete="off" autocapitalize="words">
+      <div class="bakAlan"><input class="alan" id="bakiyeGir" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="Giriş bakiyen (₺)" aria-label="Giriş bakiyen (₺)" autocomplete="off"></div>
+      <div class="bakNot">Masadaki bakiyeni yaz (boş bırakırsan 0). Kart alınca düşer, kazanınca artar.</div>
       <button class="btn" type="submit" id="katilBtn">Oyuna katıl</button>
     </form>
     <div class="hata" id="girisHata" role="alert"></div>
   </div>
 
   <div id="icerik" class="hide"></div>
+  <details id="sesAyar" class="hide"><summary>Ses ayarı</summary><div class="ic" id="sesAyarIc"></div></details>
 </div>
+<div id="cekBar" class="hide"><div class="in"><button class="btn" id="cekBtn" type="button">SAYI ÇEK</button><div class="alt" id="cekAlt"></div></div></div>
 
 <div id="katman" class="hide"><canvas id="fx"></canvas><div class="kIc" id="kIc"></div></div>
 
@@ -167,35 +206,44 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
 <script>
 (function () {
   var $ = TB.$, el = TB.el;
-  var DEC = ['#f04a3c', '#f58a1f', '#ffd23f', '#9bd13d', '#1fa37a', '#22b6c8', '#4b86f5', '#8b55d9', '#ee5aa6'];
-  var KCOL = ['#f04a3c', '#1fa37a', '#4b86f5', '#8b55d9', '#f58a1f', '#ee5aa6'];
+  var DEC = ['#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969'];   // toplar ve tahta: sadece palet
+  // Kartlar çok renkli: her kart ayrı bir renk alır
+  var KCOL = ['#E8453C', '#1FA37A', '#3F7CE0', '#8B55D9', '#F58A1F', '#EE5AA6', '#16A5B8', '#7BC043', '#F2C230', '#B8337A', '#5A6BE0', '#D9822B', '#2E8B57', '#C2410C'];
   var PRETTY = { cinko1: '1. Çinko', cinko2: '2. Çinko', tombala: 'Tombala' };
   var STAGES = ['cinko1', 'cinko2', 'tombala'];
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var pid = store('tombala.pid'); if (!pid) { pid = TB.newId(); store('tombala.pid', pid); }
   var myName = store('tombala.name') || '';
-  var auto = store('tombala.auto') !== '0';
+  var myBal = store('tombala.bal') || '';
+  var auto = store('tombala.mark') === 'auto';   // varsayılan: elle işaretleme
   var pub = null, me = null, rejoinAt = 0, lastSig = '', lastN = null, dismissed = 0, openDev = false, openId = '';
   var marks = {}, marksRound = -1;
 
   FX.snow($('kar'), 40);
   var confetti = FX.confetti($('fx'));
-  $('agac').innerHTML = TB.art.tree();
-  $('agacB').innerHTML = TB.art.tree();
+  $('agac').innerHTML = TB.art.logo();
+  $('girland').innerHTML = TB.art.garland();
+  $('fis').innerHTML = TB.art.fireworks();
+  $('kadeh').innerHTML = TB.art.champagne();
+  TB.voicePanel($('sesAyarIc'));
   TB.bindSoundButton($('sesBtn'), { on: '🔊 Ses açık', off: '🔈 Ses kapalı' });
 
   /* ---------- katılma ---------- */
   $('isim').value = myName;
+  $('bakiyeGir').value = myBal;
   $('girisForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var n = $('isim').value.trim();
     if (!n) { $('girisHata').textContent = 'Bir isim yaz.'; return; }
+    var b = $('bakiyeGir').value.trim();
+    if (b !== '' && !(+b >= 0)) { $('girisHata').textContent = 'Bakiye için sadece rakam yaz.'; return; }
     $('katilBtn').disabled = true;
-    TB.post('/api/join', { pid: pid, name: n }).then(function (r) {
+    TB.post('/api/join', { pid: pid, name: n, balance: b === '' ? 0 : Math.round(+b) }).then(function (r) {
       $('katilBtn').disabled = false;
       if (!r.ok) { $('girisHata').textContent = r.data.error || 'Katılamadın.'; return; }
       myName = r.data.name; store('tombala.name', myName); $('girisHata').textContent = '';
+      myBal = b === '' ? '0' : String(Math.round(+b)); store('tombala.bal', myBal);
     });
   });
 
@@ -206,6 +254,15 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     try { marks = JSON.parse(store('tombala.marks.' + round) || '{}'); } catch (e) { marks = {}; }
   }
   function saveMarks() { store('tombala.marks.' + marksRound, JSON.stringify(marks)); }
+
+  function markChoice() {
+    var box = el('div', { class: 'ikiliKap' }, el('div', { class: 'ikiliBas', text: 'Kartta sayıları nasıl işaretleyelim?' }));
+    function set(v) { auto = v; store('tombala.mark', auto ? 'auto' : 'elle'); lastSig = ''; render(); }
+    box.appendChild(el('div', { class: 'ikili', role: 'group', 'aria-label': 'İşaretleme türü' },
+      el('button', { type: 'button', class: auto ? '' : 'on', 'aria-pressed': auto ? 'false' : 'true', text: '✋ Elle işaretle', onclick: function () { set(false); } }),
+      el('button', { type: 'button', class: auto ? 'on' : '', 'aria-pressed': auto ? 'true' : 'false', text: '⚡ Otomatik işaretle', onclick: function () { set(true); } })));
+    return box;
+  }
 
   /* ---------- kart çizimi ---------- */
   function cardEl(card, idx, opt) {
@@ -262,7 +319,7 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
           el('span', { class: 'pill', text: 'En fazla ' + max + ' kart' }),
           m.price > 0 ? el('span', { class: 'pill', text: 'Havuz ' + TB.fmt(m.pot) }) : null,
           el('span', { class: 'pill', text: ms > 0 ? '2027\'ye ' + TB.countdown(ms) : 'Mutlu yıllar!' })),
-        el('div', { class: 'not', text: 'Kart seç, sunucu oyunu başlatınca sayılar kartında otomatik işaretlenir.' }))));
+        el('div', { class: 'not', text: 'Kart seç, sunucu oyunu başlatınca sayıları kartında sen işaretlersin (otomatik işaretlemeyi aşağıdan açabilirsin).' }))));
 
     root.appendChild(prizeStripSection());
     function prizeStripSection() { var s = el('section'); s.appendChild(prizeStrip(pub)); return s; }
@@ -279,11 +336,15 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
 
     if (m.price > 0 && hand.length) {
       root.appendChild(el('section', null, el('div', { class: 'kutu' },
-        el('div', { class: 'satirBtn' }, el('span', null, 'Ödeyeceğin: ', el('b', { text: TB.fmt(due) })),
-          el('span', { class: 'pill' + (me.paid ? ' gold' : ''), text: me.paid ? 'Ödendi ✓' : 'Ödenmedi' })),
-        el('div', { class: 'not', style: { marginTop: '6px' }, text: 'Ödemeyi oyunu kuran kişiye elden yap, o işaretler.' }))));
+        el('div', { class: 'satirBtn' }, el('span', null, 'Kart bedeli: ', el('b', { text: TB.fmt(due) })), el('span', { class: 'pill', text: 'Bakiyenden düşer' })),
+        el('div', { class: 'not', style: { marginTop: '6px' }, text: 'Bakiyen şu an ' + TB.fmt(me.balance.now) + '. Oyun bitince kazancın bakiyene eklenir.' }))));
     }
-
+    if (me.isCaller) {
+      root.appendChild(el('section', null, el('div', { class: 'kutu' }, el('b', { text: '🎤 Sayıları sen çekeceksin.' }), ' Oyun başlayınca ekranın altında büyük bir SAYI ÇEK düğmesi çıkar.')));
+    } else if (pub.caller) {
+      root.appendChild(el('section', null, el('div', { class: 'kutu' }, '🎤 Sayıları ', el('b', { text: pub.caller }), ' çekecek.')));
+    }
+    root.appendChild(el('section', null, markChoice()));
     // kart seçenekleri
     if (hand.length < max) {
       var sec2 = el('section', null,
@@ -305,7 +366,7 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
   }
 
   function soundNote() {
-    return el('section', null, el('div', { class: 'not', text: 'Sesli anons açıkken çıkan sayılar ve kazananlar okunur. Odada yankı olmasın diye tek bir cihaz hoparlör olsun, görmekte zorlanan arkadaşlar kulaklıkla kendi telefonunda açabilir.' }));
+    return el('section', null, el('div', { class: 'not', text: 'Sesli anons açıkken çıkan sayılar ve kazananlar okunur. Odada yankı olmasın diye tek bir cihaz hoparlör olsun, görmekte zorlanan arkadaşlar kulaklıkla kendi telefonunda açabilir. Sesi beğenmezsen aşağıdaki Ses ayarı bölümünden değiştir.' }));
   }
   function flash(msg) { if (!msg) return; var b = $('baglanti'); b.textContent = msg; b.classList.remove('hide'); setTimeout(function () { b.classList.add('hide'); b.textContent = 'Bağlantı koptu, yeniden deneniyor…'; }, 2200); }
 
@@ -321,7 +382,7 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     p.drawn.forEach(function (x) { drawn[x] = true; });
 
     // çekiliş paneli
-    var top = el('div', { class: 'top', id: 'topBall', style: { background: n ? DEC[TB.decade(n)] : '#8b55d9' } }, el('div', { class: 'ic', text: n ? String(n) : '?' }));
+    var top = el('div', { class: 'top', id: 'topBall', style: { background: n ? DEC[TB.decade(n)] : '#C80036' } }, el('div', { class: 'ic', text: n ? String(n) : '?' }));
     if (n !== lastN && lastN !== null) top.classList.add('pop');
     var info = el('div', { class: 'pBilgi' }, el('div', { class: 'pKelime', text: n ? TB.words(n) : 'Çekiliş başlıyor' }));
     if (n && !me.spectator) {
@@ -338,21 +399,23 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     root.appendChild(el('section', null, prizeStrip(p)));
 
     if (p.phase === 'finished') {
-      root.appendChild(el('section', null, el('div', { class: 'kutu durum' }, el('div', { class: 'yil', text: '2027' }), el('h2', { text: 'Oyun bitti, mutlu yıllar!' }),
-        el('div', { class: 'not', text: 'Yeni tur için sunucunun oyunu yeniden açmasını bekle.' }))));
+      root.appendChild(el('section', null, el('div', { class: 'kutu durum' }, el('div', { class: 'kadeh sus', html: TB.art.champagne() }), el('div', { class: 'yil', text: '2027' }), el('h2', { text: 'Oyun bitti, mutlu yıllar!' }),
+        el('div', { class: 'not', text: 'Son bakiyen yukarıda yazıyor. Yeni tur için sunucunun oyunu yeniden açmasını bekle.' }))));
     }
     if (p.money.price > 0 && !me.spectator) {
-      var due = p.money.price * me.hand.length;
       root.appendChild(el('section', null, el('div', { class: 'kutu satirBtn' }, el('span', null, 'Havuz ', el('b', { text: TB.fmt(p.money.pot) })),
-        el('span', { class: 'pill' + (me.paid ? ' gold' : ''), text: me.paid ? 'Ödendin ✓' : 'Ödenecek ' + TB.fmt(due) }))));
+        el('span', { class: 'pill', text: 'Kart ' + TB.fmt(p.money.price) + ' × ' + me.hand.length }))));
+    }
+    if (p.phase === 'playing') {
+      var how = p.settings.autoDraw ? '⏱ Sayılar otomatik çekiliyor' : (p.caller ? (me.isCaller ? '🎤 Sayıları sen çekiyorsun' : '🎤 Sayıyı çeken: ' + p.caller) : '🎤 Sayıları sunucu çekiyor');
+      root.appendChild(el('section', null, el('div', { class: 'not', style: { textAlign: 'center' }, text: how })));
     }
 
     if (me.spectator) {
       root.appendChild(el('section', null, el('div', { class: 'kutu' }, el('b', { text: 'Bu tur izleyicisin.' }), ' Oyun sen gelmeden başladı. Sayıları ve ödülleri buradan izleyebilirsin, yeni turda kart seçersin.')));
     } else {
-      root.appendChild(el('section', null, el('div', { class: 'kutu anahtar' }, el('span', { text: 'Sayıları otomatik işaretle' }),
-        el('input', { type: 'checkbox', id: 'otoChk', checked: auto ? true : null, 'aria-label': 'Otomatik işaretle', onchange: function (e) { auto = e.target.checked; store('tombala.auto', auto ? '1' : '0'); lastSig = ''; render(); } }))));
-      if (!auto) root.appendChild(el('section', null, el('div', { class: 'not', text: 'Elle mod: çıkan sayıyı kartında sarı yanıp sönen kutuya dokunarak işaretle. Çinko ve tombala yine otomatik kontrol edilir.' })));
+      root.appendChild(el('section', null, markChoice()));
+      if (!auto && p.phase === 'playing') root.appendChild(el('section', null, el('div', { class: 'not', text: 'Çıkan sayı kartında varsa yanıp sönen kutuya dokunarak işaretle. Çinko ve tombala işaretlemene bakmadan otomatik kontrol edilir.' })));
       var sec = el('section', null, el('h2', { text: 'Kartların' }));
       me.hand.forEach(function (c, i) { sec.appendChild(cardEl(c, i, { play: true, drawn: drawn, last: n })); });
       root.appendChild(sec);
@@ -385,7 +448,7 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     function close() { if (key === 'dev') openDev = false; else if (c) dismissed = c.id; openId = ''; lastSig = ''; render(); }
 
     if (key === 'dev') {
-      kat.style.background = 'radial-gradient(ellipse at 50% 40%, #232d8f, #0c1146 75%)'; kat.id = 'katman'; ic.id = 'dev';
+      kat.style.background = 'radial-gradient(ellipse at 50% 40%, #C80036, #0C1844 75%)'; kat.id = 'katman'; ic.id = 'dev';
       ic.appendChild(el('div', { class: 'top', style: { background: DEC[TB.decade(pub.last)] } }, el('div', { class: 'ic', id: 'devNo', text: String(pub.last) })));
       ic.appendChild(el('div', { class: 'kel', id: 'devKel', text: TB.words(pub.last) }));
       ic.appendChild(el('div', { class: 'kap', text: 'Kapatmak için dokun' }));
@@ -394,7 +457,8 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     }
     ic.id = 'kIc'; kat.onclick = null;
     if (m) {
-      kat.style.background = 'radial-gradient(ellipse at 50% 50%, rgba(35,45,143,.97), rgba(8,11,50,.99))';
+      kat.style.background = 'radial-gradient(ellipse at 50% 45%, rgba(200,0,54,.96), rgba(12,24,68,.99) 75%)';
+      ic.appendChild(el('div', { class: 'sus', style: { width: '44vw', maxWidth: '200px', height: '34vw', maxHeight: '155px' }, html: TB.art.champagne() }));
       ic.appendChild(el('div', { class: 'yil', style: { fontSize: '30vw' }, text: '2027' }));
       ic.appendChild(el('div', { class: 'ba', style: { color: '#fff' }, text: 'MUTLU YILLAR!' }));
       ic.appendChild(el('div', { class: 'ek', text: 'Hepimize sağlık, huzur ve bereket getirsin.' }));
@@ -402,7 +466,7 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
       return;
     }
     if (c.kind === 'surprise') {
-      kat.style.background = 'radial-gradient(ellipse at 50% 30%, #b13c9b, #2a1470 75%)';
+      kat.style.background = 'radial-gradient(ellipse at 50% 30%, #FF6969, #C80036 38%, #0C1844 80%)';
       ic.appendChild(el('div', { class: 'gift', html: TB.art.gift() }));
       ic.appendChild(el('div', { class: 'ba', style: { fontSize: '10vw' }, text: 'SÜRPRİZ KUTUSU!' }));
       var mine = c.who && c.who === me.name;
@@ -414,8 +478,8 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
       return;
     }
     var won = iWon(c);
-    var colors = { cinko1: '#1fa37a', cinko2: '#8b55d9', tombala: '#f04a3c' };
-    kat.style.background = 'radial-gradient(ellipse at 50% 30%, ' + colors[c.stage] + ', #0c1146 80%)';
+    var colors = { cinko1: '#C80036', cinko2: '#C80036', tombala: '#FF6969' };
+    kat.style.background = 'radial-gradient(ellipse at 50% 30%, ' + colors[c.stage] + ', ' + (c.stage === 'tombala' ? '#C80036 40%, ' : '') + '#0C1844 82%)';
     ic.appendChild(el('div', { class: 'ba', text: c.label + '!' }));
     if (won) ic.appendChild(el('div', { class: 'ek', style: { fontSize: '22px' }, text: '🎉 Sende! Tebrikler ' + me.name + '!' }));
     ic.appendChild(el('div', { class: 'is', text: TB.joinNames(c.winners.map(function (w) { return w.name; })) }));
@@ -433,18 +497,60 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
   function signature() {
     return JSON.stringify([
       pub.phase, pub.round, pub.drawn.length, pub.money, pub.settings.maxCards, pub.winners, pub.prizes, pub.nextStage,
-      me.hand.map(function (c) { return c.id; }), me.offers.map(function (c) { return c.id; }), me.paid, me.spectator, auto, marks,
+      me.hand.map(function (c) { return c.id; }), me.offers.map(function (c) { return c.id; }), me.paid, me.spectator, auto, marks, me.balance, me.isCaller, pub.caller, pub.settings.autoDraw,
     ]);
   }
+
+  /* ---------- bakiye çubuğu ---------- */
+  function paintBalance() {
+    var b = me.balance, box = $('bakiye');
+    TB.clear(box);
+    box.classList.remove('hide');
+    box.classList.toggle('eksi', b.now < 0);
+    box.appendChild(el('div', { class: 'bNo' }, el('small', { text: 'Bakiyen' }), document.createTextNode((b.now < 0 ? '−' : '') + TB.fmt(Math.abs(b.now)))));
+    var det = el('div', { class: 'bDet' }, el('span', { text: 'Giriş ' + TB.fmt(b.entry) }));
+    if (b.cost > 0) det.appendChild(el('span', { class: 'eks', text: 'Kartlar −' + TB.fmt(b.cost) }));
+    if (b.won > 0) det.appendChild(el('span', { class: 'art', text: 'Kazanç +' + TB.fmt(b.won) }));
+    box.appendChild(det);
+    store('tombala.bal', String(b.entry));
+    myBal = String(b.entry);
+    setTimeout(measureTop, 0);
+  }
+  function measureTop() {
+    var h = $('ustKap').offsetHeight;
+    if (h) document.documentElement.style.setProperty('--ustH', h + 'px');
+  }
+  window.addEventListener('resize', measureTop);
+
+  /* ---------- SAYI ÇEK çubuğu (sadece sayıyı çeken oyuncuda) ---------- */
+  var cekBusy = false;
+  function paintCaller() {
+    var show = !!me.isCaller && pub.phase === 'playing' && !pub.settings.autoDraw;
+    $('cekBar').classList.toggle('hide', !show);
+    document.body.classList.toggle('ceken', show);
+    if (!show) return;
+    $('cekBtn').disabled = cekBusy;
+    $('cekBtn').textContent = pub.drawn.length ? 'SAYI ÇEK' : 'İLK SAYIYI ÇEK';
+    $('cekAlt').textContent = pub.drawn.length + ' / 90 sayı çekildi' + (pub.celebration && !pub.celebration.final ? ' · çekince kutlama kapanır' : '');
+  }
+  $('cekBtn').addEventListener('click', function () {
+    if (cekBusy) return;
+    cekBusy = true; $('cekBtn').disabled = true;
+    TB.post('/api/draw', { pid: pid }).then(function (r) {
+      if (!r.ok) flash(r.data.error || 'Sayı çekilemedi.');
+      setTimeout(function () { cekBusy = false; if (pub && me) paintCaller(); }, 1000);
+    });
+  });
 
   function render() {
     if (!pub) return;
     if (!me) {
-      $('icerik').classList.add('hide'); $('ben').classList.add('hide');
+      $('icerik').classList.add('hide'); $('ben').classList.add('hide'); $('bakiye').classList.add('hide'); $('cekBar').classList.add('hide'); $('sesAyar').classList.add('hide');
+      document.body.classList.remove('ceken'); setTimeout(measureTop, 0);
       var now = Date.now();
       if (myName && now - rejoinAt > 4000) {
         rejoinAt = now;
-        TB.post('/api/join', { pid: pid, name: myName }).then(function (r) {
+        TB.post('/api/join', { pid: pid, name: myName, balance: myBal === '' ? 0 : +myBal }).then(function (r) {
           if (!r.ok) { $('girisHata').textContent = r.data.error || ''; $('giris').classList.remove('hide'); }
         });
       } else {
@@ -456,6 +562,9 @@ summary { cursor: pointer; font-weight: 800; padding: 10px 14px; background: rgb
     $('giris').classList.add('hide');
     $('ben').classList.remove('hide'); $('ben').textContent = me.name;
     loadMarks(pub.round);
+    paintBalance();
+    paintCaller();
+    $('sesAyar').classList.remove('hide');
 
     var sig = signature();
     if (sig !== lastSig) {

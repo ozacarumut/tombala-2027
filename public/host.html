@@ -27,13 +27,13 @@ h3 { font-size: 14px; margin: 14px 0 6px; opacity: .85; }
 .sat { display: flex; align-items: center; justify-content: space-between; }
 .onizle { background: var(--kagit); color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 12px; box-shadow: 0 4px 0 var(--murekkep); padding: 10px 12px; margin-top: 12px; font-weight: 800; }
 .onizle .u { display: flex; margin-top: 8px; }
-.onizle .u div { flex: 1; text-align: center; background: #f4efe0; border-radius: 8px; padding: 6px 2px; margin-right: 6px; font-size: 13px; }
+.onizle .u div { flex: 1; text-align: center; background: rgba(12, 24, 68, .08); border-radius: 8px; padding: 6px 2px; margin-right: 6px; font-size: 13px; }
 .onizle .u div:last-child { margin-right: 0; }
 .onizle .u b { display: block; font-family: var(--slab); font-weight: 400; font-size: 20px; }
 .anahtar { display: flex; align-items: center; justify-content: space-between; font-weight: 800; margin-top: 10px; }
 .anahtar input { width: 52px; height: 30px; appearance: none; -webkit-appearance: none; background: rgba(255, 255, 255, .25); border-radius: 99px; border: 2px solid var(--murekkep); position: relative; cursor: pointer; transition: background .15s; flex: none; }
 .anahtar input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--murekkep); transition: left .15s; }
-.anahtar input:checked { background: #6fdc9f; }
+.anahtar input:checked { background: var(--mercan); }
 .anahtar input:checked::after { left: 24px; }
 
 #linkler .l { display: flex; align-items: center; margin-bottom: 8px; }
@@ -46,7 +46,7 @@ summary { cursor: pointer; font-weight: 800; }
 details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
 
 #buyuk { text-align: center; }
-#bigNo { font-family: var(--slab); font-size: 88px; line-height: 1; color: var(--altin); text-shadow: 0 5px 0 var(--murekkep); }
+#bigNo { font-family: var(--slab); font-size: 88px; line-height: 1; color: var(--kagit); text-shadow: 0 5px 0 var(--nar); }
 #bigWords { font-family: var(--slab); font-size: 24px; margin-top: 2px; }
 #drawBtn { width: 100%; font-size: 26px; padding: 20px; margin-top: 14px; }
 .btnSat { display: flex; flex-wrap: wrap; margin-top: 12px; }
@@ -60,19 +60,37 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
 .oy .ad { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .oy .ad small { display: block; font-weight: 600; opacity: .75; font-size: 12px; }
 .oy .btn { margin-left: 8px; }
-#toast { position: fixed; z-index: 50; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--kirmizi); border: 3px solid var(--murekkep); border-radius: 12px; font-weight: 800; padding: 10px 16px; max-width: 92vw; }
+#girland { height: 30px; margin: 0 -14px; }
+#girland svg { width: 100%; height: 100%; display: block; }
+#marka { display: flex; align-items: center; }
+#marka .agac { display: block; width: 34px; height: 44px; margin-right: 10px; }
+#marka .agac svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.oy { flex-wrap: wrap; }
+.oy .ad { flex: 1 1 120px; }
+.oy .bak { font-family: var(--slab); font-size: 20px; margin: 0 4px 0 8px; color: var(--kagit); white-space: nowrap; }
+.oy .bak.eksi { color: var(--mercan); }
+.oy .det { flex: 1 1 100%; font-size: 12px; opacity: .8; margin-top: 2px; }
+.oy .oyBtn { flex: 1 1 100%; display: flex; justify-content: flex-end; margin-top: 8px; }
+.oy .oyBtn .btn { margin-left: 8px; }
+.oy .btn.on { background: var(--mercan); }
+.ozet { margin-top: 10px; background: rgba(12, 24, 68, .5); border: 2px solid rgba(255, 245, 225, .25); border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+.sus { display: block; pointer-events: none; }
+#gate .kadeh { width: 150px; height: 116px; margin: 0 auto 6px; }
+#gate .kadeh svg { width: 100%; height: 100%; }
+#toast { position: fixed; z-index: 50; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--nar); color: #fff; border: 3px solid var(--murekkep); border-radius: 12px; font-weight: 800; padding: 10px 16px; max-width: 92vw; }
 
 #gate { position: relative; z-index: 1; max-width: 360px; margin: 0 auto; padding: 90px 20px; text-align: center; }
 #gate h1 { font-family: var(--slab); font-weight: 400; font-size: 30px; margin: 0 0 6px; }
 #gate .alan { text-align: center; font-size: 28px; letter-spacing: .3em; margin-top: 16px; box-shadow: 0 5px 0 var(--murekkep); }
 #gate .btn { width: 100%; margin-top: 16px; }
-.hata { color: #ffd1cc; font-weight: 800; min-height: 22px; margin-top: 12px; }
+.hata { color: var(--mercan); font-weight: 800; min-height: 22px; margin-top: 12px; }
 </style>
 </head>
 <body>
 <canvas id="kar"></canvas>
 
 <div id="gate" class="hide">
+  <div class="kadeh sus" id="kadeh"></div>
   <div class="yil" style="font-size:64px">2027</div>
   <h1>Sunucu paneli</h1>
   <div class="not">Sunucuyu kurarken belirlediğin PIN'i yaz (bilgisayarda çalıştırıyorsan terminalde yazar).</div>
@@ -82,9 +100,11 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
 
 <div id="sayfa" class="hide">
   <header>
-    <h1>Sunucu paneli <b>2027</b></h1>
+    <div id="marka"><span class="agac" id="agac"></span><h1>Sunucu paneli <b>2027</b></h1></div>
     <div><span class="pill" id="faz"></span> <button class="btn small paper" id="sesBtn" type="button"></button></div>
   </header>
+  <div class="sus" id="girland"></div>
+  <details class="kart" id="sesAyar" style="margin-top:14px"><summary>Ses ayarı (sesli anons için ses seç, hız ayarla)</summary><div id="sesAyarIc" style="margin-top:10px"></div></details>
 
   <section class="kart hide" id="geriYukle">
     <h2>Oyun kaydı bulundu</h2>
@@ -133,12 +153,8 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
     <div id="ozelKutu" class="hide" style="margin-bottom:10px"><span class="etiket">Özel tutar (₺)</span><input class="alan" id="priceCustom" type="number" min="1" max="100000" inputmode="numeric"></div>
     <span class="etiket">Ödül dağılımı</span>
     <div class="chips" id="splitChips"></div>
-    <div class="iki">
-      <div><span class="etiket">Kişi başı en fazla kart</span><select class="alan" id="maxCards"></select></div>
-      <div><span class="etiket">Çekiliş hızı</span><select class="alan" id="interval"></select></div>
-    </div>
+    <div><span class="etiket">Kişi başı en fazla kart</span><select class="alan" id="maxCards"></select></div>
     <label class="anahtar"><span>Sürpriz kutuları (3 kez açılır)</span><input type="checkbox" id="surp"></label>
-    <label class="anahtar"><span>Otomatik çekiliş (sayıları kendisi çeker)</span><input type="checkbox" id="auto"></label>
     <details>
       <summary>Ek hediye yazıları (isteğe bağlı)</summary>
       <div style="margin-top:8px">
@@ -152,9 +168,22 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
   </section>
 
 
+  <section class="kart" id="secYontem">
+    <h2>Sayıları kim çekecek?</h2>
+    <select class="alan" id="drawMode" aria-label="Çekiliş yöntemi"></select>
+    <div id="hizKutu" class="hide" style="margin-top:10px"><span class="etiket">Otomatik çekiliş hızı</span><select class="alan" id="interval"></select></div>
+    <div class="not" id="yontemNot" style="margin-top:8px"></div>
+  </section>
+
   <section class="kart">
-    <div class="sat"><h2 style="margin:0">Oyuncular <span id="oySay"></span></h2><span class="pill gold hide" id="kasa"></span></div>
+    <div class="sat"><h2 style="margin:0">Oyuncular <span id="oySay"></span></h2></div>
     <div id="players" style="margin-top:8px"></div>
+  </section>
+
+  <section class="kart" id="secBakiye">
+    <div class="sat"><h2 style="margin:0">Bakiyeler</h2><button class="btn small paper" id="ozetKopya" type="button">Özeti kopyala</button></div>
+    <div class="not" style="margin-top:6px">Güncel bakiye = giriş bakiyesi − kart bedeli + kazanç. Oyuncular kendi bakiyesini telefonlarında üstte görür. Yanlış yazılan girişi oyuncu satırındaki "Bakiye" düğmesiyle düzeltebilirsin.</div>
+    <div class="ozet" id="ozet"></div>
   </section>
 
   <section class="kart">
@@ -174,7 +203,7 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
 <script>
 (function () {
   var $ = TB.$, el = TB.el;
-  var DEC = ['#f04a3c', '#f58a1f', '#ffd23f', '#9bd13d', '#1fa37a', '#22b6c8', '#4b86f5', '#8b55d9', '#ee5aa6'];
+  var DEC = ['#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969', '#FFF5E1', '#FF6969'];
   var PRICES = [0, 50, 100, 200, 500];
   var SPLITS = [
     { key: 'klasik', label: 'Klasik', sub: '20 / 30 / 50', v: { cinko1: 20, cinko2: 30, tombala: 50 } },
@@ -184,6 +213,10 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
   var pin = '', pub = null, host = null, es = null, customOpen = false, armedReset = 0, built = false;
 
   FX.snow($('kar'), 30);
+  $('agac').innerHTML = TB.art.logo();
+  $('girland').innerHTML = TB.art.garland();
+  $('kadeh').innerHTML = TB.art.champagne();
+  TB.voicePanel($('sesAyarIc'));
   TB.bindSoundButton($('sesBtn'), { on: '🔊 Sesli anons açık', off: '🔈 Sesli anons' });
 
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add('hide'); }, 2800); }
@@ -264,7 +297,15 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
     mc.addEventListener('change', function () { settings({ maxCards: +mc.value }); });
     iv.addEventListener('change', function () { settings({ intervalSec: +iv.value }); });
     $('surp').addEventListener('change', function (e) { settings({ surprises: e.target.checked }); });
-    $('auto').addEventListener('change', function (e) { api('auto', { on: e.target.checked }); });
+    $('drawMode').addEventListener('change', function () {
+      var v = $('drawMode').value;
+      if (v.indexOf('p:') === 0) api('drawmode', { mode: 'player', pid: v.slice(2) }); else api('drawmode', { mode: v });
+    });
+    $('ozetKopya').addEventListener('click', function () {
+      var text = $('ozet').textContent;
+      var done = function () { toast('Bakiye özeti kopyalandı'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { toast('Kopyalanamadı, metni elle seçip kopyala'); }); else toast('Kopyalanamadı, metni elle seçip kopyala');
+    });
     $('priceCustom').addEventListener('change', function (e) { var v = parseInt(e.target.value, 10); if (v > 0) settings({ price: v }); });
     ['g1', 'g2', 'g3'].forEach(function (id) {
       $(id).addEventListener('change', function () { settings({ prizes: { cinko1: $('g1').value, cinko2: $('g2').value, tombala: $('g3').value } }); });
@@ -304,6 +345,42 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
   }
 
   /* ---------- çizim ---------- */
+  function money(n) { return (n < 0 ? '−' : '') + TB.fmt(Math.abs(n)); }
+
+  // Çekiliş yöntemi seçici: sunucu / oyuncu / otomatik
+  var modeSig = '';
+  function renderMode(p) {
+    var st = p.settings, sel = $('drawMode');
+    var cur = st.autoDraw ? 'auto' : (host.players.filter(function (x) { return x.isCaller; })[0] ? 'p:' + host.players.filter(function (x) { return x.isCaller; })[0].id : 'host');
+    var sig = host.players.map(function (x) { return x.id + x.name; }).join('|');
+    if (sig !== modeSig) {
+      modeSig = sig; TB.clear(sel);
+      sel.appendChild(el('option', { value: 'host', text: 'Ben çekeceğim (sunucu panelinden)' }));
+      host.players.forEach(function (x) { sel.appendChild(el('option', { value: 'p:' + x.id, text: '🎤 ' + x.name + ' çeksin (kendi telefonundan)' })); });
+      sel.appendChild(el('option', { value: 'auto', text: '⏱ Otomatik çekilsin (sayıları kendisi çeker)' }));
+    }
+    setVal(sel, cur);
+    $('hizKutu').classList.toggle('hide', cur !== 'auto');
+    var who = host.players.filter(function (x) { return x.isCaller; })[0];
+    $('yontemNot').textContent = cur === 'auto' ? 'Sayılar seçtiğin hızda kendiliğinden çekilir.'
+      : who ? who.name + ' oyun başlayınca telefonunda büyük bir SAYI ÇEK düğmesi görür. Gerekirse buradan sen de çekebilirsin.'
+      : 'Çekilişi bu panelden SAYI ÇEK düğmesiyle (ya da boşluk tuşuyla) sen yaparsın.';
+  }
+
+  // Oyun kapanırken kimin ne kadar bakiyesi olduğu (kopyalanabilir)
+  function renderSummary(p) {
+    var rows = host.players.slice().sort(function (a, b) { return b.balance.now - a.balance.now; });
+    var lines = ['Tombala 2027 · bakiyeler (' + (p.phase === 'finished' ? 'oyun bitti' : p.phase === 'playing' ? 'oyun sürüyor' : 'hazırlık') + ')'];
+    var totalEntry = 0, totalNow = 0;
+    rows.forEach(function (pl) {
+      var b = pl.balance; totalEntry += b.entry; totalNow += b.now;
+      lines.push(pl.name + ': ' + money(b.now) + '   (giriş ' + money(b.entry) + (b.cost ? ', kartlar −' + money(b.cost) : '') + (b.won ? ', kazanç +' + money(b.won) : '') + ')');
+    });
+    if (!rows.length) lines.push('Henüz oyuncu yok.');
+    else lines.push('Toplam: giriş ' + money(totalEntry) + ' → güncel ' + money(totalNow));
+    $('ozet').textContent = lines.join('\n');
+  }
+
   function sameSplit(a, b) { return a.cinko1 === b.cinko1 && a.cinko2 === b.cinko2 && a.tombala === b.tombala; }
   function setVal(node, v) { if (document.activeElement !== node && node.value !== v) node.value = v; }
 
@@ -330,7 +407,8 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
       c.classList.toggle('on', sameSplit(s.v, st.split));
     });
     setVal($('maxCards'), String(st.maxCards)); setVal($('interval'), String(st.intervalSec));
-    $('surp').checked = !!st.surprises; $('auto').checked = !!st.autoDraw;
+    renderMode(p);
+    $('surp').checked = !!st.surprises;
     setVal($('g1'), p.prizes.cinko1); setVal($('g2'), p.prizes.cinko2); setVal($('g3'), p.prizes.tombala);
 
     var box = $('onizle'); TB.clear(box);
@@ -355,28 +433,36 @@ details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 
     var rc = $('recent'); TB.clear(rc);
     p.drawn.slice(0, -1).slice(-14).reverse().forEach(function (x) { rc.appendChild(el('div', { class: 'mini', text: String(x), style: { background: DEC[TB.decade(x)] } })); });
     var sum = $('sum'); TB.clear(sum);
-    sum.appendChild(el('div', { text: p.drawn.length + ' / 90 sayı çekildi' + (st.autoDraw && playing ? ' · otomatik: ' + st.intervalSec + ' sn' : '') }));
+    sum.appendChild(el('div', { text: p.drawn.length + ' / 90 sayı çekildi' + (st.autoDraw && playing ? ' · otomatik: ' + st.intervalSec + ' sn' : (playing && p.caller ? ' · sayıyı çeken: ' + p.caller : '')) }));
     ['cinko1', 'cinko2', 'tombala'].forEach(function (s) {
       var w = p.winners[s]; if (!w) return;
       sum.appendChild(el('div', { text: '🏆 ' + p.labels[s] + ': ' + TB.joinNames(w.winners.map(function (x) { return x.name; })) + (w.total > 0 ? ' · ' + TB.fmt(w.winners[0].amount) : '') }));
     });
     if (playing && p.near.length) sum.appendChild(el('div', { text: '🔥 Yaklaşanlar: ' + p.near.map(function (x) { return x.name + ' (' + x.left + ' kaldı)'; }).join(', ') }));
 
-    // oyuncular ve kasa
+    // oyuncular
     var list = $('players'); TB.clear(list);
     $('oySay').textContent = '(' + host.players.length + ')';
     if (!host.players.length) list.appendChild(el('div', { class: 'not', text: 'Henüz kimse katılmadı. QR kodu ya da oyuncu adresini paylaş.' }));
-    var due = 0, got = 0;
     host.players.forEach(function (pl) {
-      var cost = m.price * pl.cards; due += cost; if (pl.paid) got += cost;
-      var sub = pl.spectator ? 'izleyici' : pl.cards + ' kart' + (m.price > 0 ? ' · ' + TB.fmt(cost) : '');
+      var b = pl.balance;
+      var sub = pl.spectator ? 'izleyici' : pl.cards + ' kart';
       list.appendChild(el('div', { class: 'oy' },
-        el('div', { class: 'ad' }, pl.name, el('small', { text: sub })),
-        m.price > 0 && !pl.spectator ? el('button', { class: 'btn small ' + (pl.paid ? 'green' : 'paper'), type: 'button', text: pl.paid ? 'Ödendi ✓' : 'Ödendi mi?', onclick: function () { api('paid', { pid: pl.id, paid: !pl.paid }); } }) : null,
-        el('button', { class: 'btn small red', type: 'button', text: 'Çıkar', 'aria-label': pl.name + ' oyuncusunu çıkar', onclick: function () { if (confirm(pl.name + ' oyundan çıkarılsın mı?')) api('kick', { pid: pl.id }); } })));
+        el('div', { class: 'ad' }, pl.name, el('small', { text: sub + (pl.isCaller ? ' · sayıyı o çekiyor' : '') })),
+        el('span', { class: 'bak' + (b.now < 0 ? ' eksi' : ''), text: money(b.now) }),
+        el('div', { class: 'det', text: 'Giriş ' + money(b.entry) + (b.cost ? ' · kartlar −' + money(b.cost) : '') + (b.won ? ' · kazanç +' + money(b.won) : '') }),
+        el('div', { class: 'oyBtn' },
+          el('button', { class: 'btn small ' + (pl.isCaller ? 'on' : 'paper'), type: 'button', text: pl.isCaller ? '🎤 Çekiyor' : '🎤 Çeksin', 'aria-label': pl.name + ' sayıyı çeksin', onclick: function () { api('drawmode', pl.isCaller ? { mode: 'host' } : { mode: 'player', pid: pl.id }); } }),
+          el('button', { class: 'btn small paper', type: 'button', text: 'Bakiye', 'aria-label': pl.name + ' giriş bakiyesini düzelt', onclick: function () {
+            var v = prompt(pl.name + ' için giriş bakiyesi (₺). Şu an: ' + b.entry, String(b.entry));
+            if (v === null) return;
+            v = String(v).replace(/\./g, '').replace(',', '.').trim();
+            if (v === '' || isNaN(+v)) { toast('Sadece rakam yaz.'); return; }
+            api('balance', { pid: pl.id, balance: Math.round(+v) });
+          } }),
+          el('button', { class: 'btn small red', type: 'button', text: 'Çıkar', 'aria-label': pl.name + ' oyuncusunu çıkar', onclick: function () { if (confirm(pl.name + ' oyundan çıkarılsın mı?')) api('kick', { pid: pl.id }); } }))));
     });
-    $('kasa').classList.toggle('hide', !(m.price > 0 && due > 0));
-    $('kasa').textContent = 'Toplanan ' + TB.fmt(got) + ' / ' + TB.fmt(due);
+    renderSummary(p);
 
     // alt düğmeler
     $('startBtn').classList.toggle('hide', !lobby);

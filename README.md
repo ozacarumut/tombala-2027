@@ -1,6 +1,6 @@
 # Yılbaşı Tombalası 2027
 
-Arkadaş grubuyla yılbaşında oynamak için tombala sitesi. Sayılar büyük ekranda gösterilir, sesli olarak okunur; oyuncular telefondan kart seçer, çıkan sayılar kartlarda otomatik işaretlenir. Çinko ve tombalada kazananın adı ve ödülü ekrana gelir.
+Arkadaş grubuyla yılbaşında oynamak için tombala sitesi. Sayılar büyük ekranda gösterilir, sesli olarak okunur; oyuncular telefondan kart seçer, çıkan sayıları kartlarında kendileri işaretler (istenirse otomatik işaretlenir). Her oyuncunun bir bakiyesi vardır. Çinko ve tombalada kazananın adı ve ödülü ekrana gelir.
 
 ## İki yol var
 
@@ -33,9 +33,9 @@ Bilgisayar ve telefonlar **aynı Wi-Fi'de** olmalı. İnternet gerekmez.
 
 1. Bilgisayarda `/host` sayfasını aç. Aynı bilgisayardan açınca PIN kendiliğinden girilir. Başka cihazdan açarsan pencerede yazan PIN'i gir.
 2. Kart ücretini seç (Ücretsiz, 50, 100, 200, 500 TL veya özel). Ödül dağılımını seç (Klasik 20/30/50, Tombalaya yüklen 10/20/70, Eşit 33/33/34). Havuz ve ödüller anında hesaplanır. Dilersen "Ek hediye yazıları" kısmına çikolata kutusu gibi hediyeler yaz, ödülle birlikte ekranda görünür.
-3. Oyunculara QR kodu göster. Telefonla okutup adını yazıp katılırlar, kartlarını seçerler (en fazla kart sayısını sen belirlersin).
+3. Oyunculara QR kodu göster. Telefonla okutup adını ve **giriş bakiyesini** yazıp katılırlar, kartlarını seçerler (en fazla kart sayısını sen belirlersin).
 4. Büyük ekranı aç (aşağıya bak).
-5. **Oyunu başlat**'a bas. **SAYI ÇEK** ile sayı çek (klavyede Boşluk tuşu da çalışır) ya da "Otomatik çekiliş"i aç.
+5. **Sayıları kim çekecek?** kutusundan seç: **sen** (panelde SAYI ÇEK, klavyede Boşluk), **belirlediğin bir oyuncu** (telefonunda büyük bir SAYI ÇEK düğmesi çıkar, sayıyı çeken kişinin adı büyük ekranda yazar) ya da **otomatik** (sayıları kendisi çeker, hızı seçersin). Oyun sürerken de değiştirebilirsin. Sonra **Oyunu başlat**'a bas.
 6. Çinko ve tombalada sistem kazananı kendisi bulur ve ekranda gösterir. Aynı çekilişte birden çok kazanan olursa ödül eşit bölünür.
 
 ## Büyük ekran: HDMI kablon yoksa
@@ -51,9 +51,10 @@ Büyük ekranda klavye kısayolları: `S` sesi aç/kapat, `M` sade mod, `F` tam 
 
 ## Sesli anons
 
-Çıkan sayı ve kazananlar sesli okunur ("otuz yedi, üç, yedi"). Ses tarayıcı kuralları gereği bir tıklamayla açılmalı: büyük ekranda **Sesi aç**, host panelinde **Sesli anons** düğmesine bas.
+Çıkan sayı ve kazananlar sesli okunur. Sayı sadece bir kez, kelimeyle söylenir ("otuz yedi"). Ses tarayıcı kuralları gereği bir tıklamayla açılmalı: büyük ekranda **Sesi aç**, host panelinde **Sesli anons** düğmesine bas.
 
 - **Sesi sadece tek cihazda aç.** Birden fazla cihazda açılırsa yankı olur.
+- **Sesi değiştirmek için** büyük ekranda **Ses ayarı**'na, host panelinde ve oyuncu sayfasının altında **Ses ayarı**'na bas: listeden bir ses seç, **Dene** ile dinle, hızı ayarla. "Natural", "Premium", "Gelişmiş" ya da "Google" yazan sesler genelde daha doğal okur. Seçim sadece o cihazda geçerlidir. Mac'te daha iyi ses için Sistem Ayarları, Erişilebilirlik, Sesli İçerik, Sistem Sesi, Sesleri Yönet'ten Türkçe bir ses (ör. Yelda, Premium/Gelişmiş) indir.
 - Cihazda Türkçe ses yüklü olmalı. Yoksa tarayıcı başka bir sesle okur. Android'de Ayarlar, Metin okuma bölümünden, iPhone'da Ayarlar, Erişilebilirlik, Sesli İçerik bölümünden Türkçe ses indirilebilir.
 - Oyuncular kendi telefonlarında da sesi açabilir. Bunu yapan herkes anonsu ayrı ayrı duyar.
 
@@ -87,7 +88,14 @@ Ortam değişkenleriyle değişir. Örnek: `PORT=8080 PIN=2027 node server.js` (
 
 ## Para konusu
 
-Site para toplamaz ve ödeme almaz. Sadece havuzu ve ödülleri hesaplar. Parayı elden sen topla, host panelinde oyuncunun yanındaki **Ödendi mi?** düğmesiyle işaretle. "Toplanan" tutarı panelin üstünde görürsün.
+Site gerçek para toplamaz ve ödeme almaz. Masadaki parayı sen yönetirsin, site sadece bakiyeleri hesaplar.
+
+- Her oyuncu katılırken **giriş bakiyesini** kendisi yazar (boş bırakırsa 0).
+- Telefonunun üstündeki çubukta **güncel bakiyesini** görür: giriş bakiyesi − kart bedeli + kazançlar. Kart alınca düşer, çinko ya da tombala kazanınca artar.
+- Host panelinde **Oyuncular** listesinde herkesin bakiyesi ve **Bakiyeler** bölümünde sıralı özet vardır. **Özeti kopyala** ile oyun sonunda kimin ne kadar bakiyesi olduğunu mesaj olarak gönderebilirsin.
+- Yanlış yazılan giriş bakiyesini oyuncunun satırındaki **Bakiye** düğmesiyle düzeltirsin.
+- **Yeni tur** deyince herkesin güncel bakiyesi yeni turun giriş bakiyesi olur.
+- Başkasının bakiyesini oyuncular görmez, sadece host görür.
 
 ## Kurallar
 
@@ -97,14 +105,14 @@ Site para toplamaz ve ödeme almaz. Sadece havuzu ve ödülleri hesaplar. Paray�
 - **2. çinko:** İki satırın tamamı çıkınca.
 - **Tombala:** Üç satır birden tamamlanınca.
 
-Kazananlar sunucuda, çıkan sayılara bakılarak hesaplanır. Telefondaki işaretleme sadece gösterim içindir. "Otomatik işaretle"yi kapatıp elle işaretleme de yapılabilir.
+Kazananlar sunucuda, çıkan sayılara bakılarak hesaplanır. Telefondaki işaretleme sadece gösterim içindir, işaretlemeyi unutsan da çinko ve tombala sayılır. Varsayılan **elle işaretleme**: çıkan sayı kartında varsa yanıp söner, dokununca işaretlenir. İstersen telefonda **Otomatik işaretle**'yi seçersin (bu seçim her oyuncunun kendi telefonundadır).
 
 ## Testler
 
 ```
 node test/game.test.js   # kart ve kazanan mantığı, kart doğrulama
 node test/e2e.js         # gerçek sunucuyla uçtan uca oyun
-node test/hosted.js      # internet modu: adres, PIN koruması, yedekten geri yükleme
+node test/hosted.js      # internet modu: adres, PIN koruması, yedekten geri yükleme (bakiye ve çeken oyuncu dahil)
 ```
 
 Lisans notu: `public/qrcode.js` MIT lisanslı `qrcode-generator` kütüphanesidir. Yazı tipi Alfa Slab One, SIL OFL lisanslıdır.

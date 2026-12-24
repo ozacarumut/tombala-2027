@@ -22,6 +22,8 @@ const MIDNIGHT_MS = 40000;      // gece yarısı kutlaması
 const AFTER_CELEBRATE_MS = 3000;
 const MAX_PLAYERS = 40;
 const OFFER_COUNT = 6;          // oyuncuya aynı anda sunulan kart sayısı
+const MAX_BALANCE = 10000000;   // giriş bakiyesi üst sınırı (TL)
+const PLAYER_DRAW_GAP_MS = parseInt(process.env.DRAW_GAP_MS || '1000', 10);   // çeken oyuncunun art arda basmasını engeller
 
 // İnternette (Render vb.) çalışıyor muyuz? Bu durumda PIN uzun olur ve "bu bilgisayar" PIN'i hiç verilmez.
 const HOSTED = !!(process.env.HOSTED || process.env.RENDER);
@@ -45,6 +47,7 @@ function freshState(pin) {
       price: 100,                                       // kart başına TL (0 = ücretsiz)
       split: Object.assign({}, G.SPLITS.klasik),        // ödül dağılımı yüzdeleri
       surprises: true,
+      callerId: '',                                     // sayıyı çekecek oyuncu (boşsa sunucu çeker)
     },
     final: null,                    // oyun başlayınca kilitlenen havuz bilgisi
     surpriseAt: [],                 // sürpriz kutusunun açılacağı çekiliş sayıları
@@ -52,7 +55,8 @@ function freshState(pin) {
     order: [],                      // karıştırılmış 1..90
     drawn: [],                      // çekilenler, çekiliş sırasıyla
     winners: { cinko1: null, cinko2: null, tombala: null },
-    players: {},                    // pid -> { id, name, hand, offers, spectator, paid, joinedAt }
+    winPids: { cinko1: [], cinko2: [], tombala: [] },   // kazanan listesiyle aynı sırada oyuncu kimlikleri (bakiye için, herkese açık değil)
+    players: {},                    // pid -> { id, name, hand, offers, spectator, paid, joinedAt, balance0 }
   };
 }
 
@@ -64,6 +68,8 @@ function loadState() {
       const s = Object.assign(base, j);
       s.settings = Object.assign(base.settings, j.settings);
       s.settings.autoDraw = false;  // yeniden açılışta otomatik çekiliş kapalı başlar
+      s.winPids = Object.assign({ cinko1: [], cinko2: [], tombala: [] }, j.winPids);
+      if (typeof s.settings.callerId !== 'string' || !s.players[s.settings.callerId]) s.settings.callerId = '';
       return s;
     }
   } catch (e) { /* ilk açılış */ }
@@ -73,7 +79,7 @@ function loadState() {
 let S = loadState();
 if (process.env.PIN) S.pin = String(process.env.PIN);
 
-const rt = { celebration: null, midnight: null, celebId: Date.now() % 1e9, nextDrawAt: 0, clients: new Set(), lastActive: 0 };
+const rt = { celebration: null, midnight: null, celebId: Date.now() % 1e9, nextDrawAt: 0, lastDrawAt: 0, clients: new Set(), lastActive: 0 };
 
 let saveTimer = null;
 function save() {
@@ -215,6 +221,19 @@ function money() {
   return S.phase === 'lobby' || !S.final ? computeFinal() : S.final;
 }
 
+// Oyuncunun bakiyesi: giriş - kart bedeli + kazançlar (her seferinde hesaplanır, ayrıca saklanmaz)
+function balanceOf(p) {
+  const price = S.phase === 'lobby' || !S.final ? S.settings.price : S.final.price;
+  const cost = p.spectator ? 0 : price * p.hand.length;
+  let won = 0;
+  for (const st of G.STAGES) {
+    const w = S.winners[st], ids = S.winPids[st] || [];
+    if (w) w.winners.forEach((x, i) => { if (ids[i] === p.id) won += x.amount; });
+  }
+  const entry = p.balance0 || 0;
+  return { entry, cost, won, now: entry - cost + won };
+}
+
 // ---------------------------------------------------------------- durum yayını
 
 function publicState() {
@@ -227,7 +246,8 @@ function publicState() {
     phase: S.phase,
     round: S.round,
     prizes: S.prizes,
-    settings: S.settings,
+    settings: Object.assign({}, S.settings, { callerId: undefined }),   // çekenin kimliği (pid) herkese açık olmamalı
+    caller: S.settings.callerId && S.players[S.settings.callerId] ? S.players[S.settings.callerId].name : '',
     money: money(),
     drawn: S.drawn,
     last: S.drawn.length ? S.drawn[S.drawn.length - 1] : null,
@@ -254,6 +274,8 @@ function meState(pid) {
     offers: S.phase === 'lobby' ? p.offers : [],
     spectator: !!p.spectator,
     paid: !!p.paid,
+    isCaller: !!S.settings.callerId && S.settings.callerId === p.id,
+    balance: balanceOf(p),
   };
 }
 
@@ -262,7 +284,7 @@ function backupData() {
   return {
     v: 1, phase: S.phase, round: S.round, prizes: S.prizes, settings: S.settings, final: S.final,
     surpriseAt: S.surpriseAt, midnightFired: S.midnightFired, order: S.order, drawn: S.drawn,
-    winners: S.winners, players: S.players,
+    winners: S.winners, winPids: S.winPids, players: S.players,
   };
 }
 
@@ -270,6 +292,7 @@ function hostState(client) {
   return {
     players: Object.values(S.players).map((p) => ({
       id: p.id, name: p.name, cards: p.hand.length, spectator: !!p.spectator, paid: !!p.paid,
+      balance: balanceOf(p), isCaller: S.settings.callerId === p.id,
     })),
     urls: info(client && client.req),
     backup: backupData(),
@@ -326,7 +349,14 @@ setInterval(() => {
 
 // ---------------------------------------------------------------- oyuncu işlemleri
 
-function join(pidIn, rawName) {
+// Bakiye girişini (sayı ya da yazı) 0..MAX_BALANCE arasında tam sayıya çevirir
+function cleanBalance(v) {
+  if (v == null || v === '') return 0;
+  const n = typeof v === 'number' ? Math.round(v) : parseInt(String(v).replace(/[^\d]/g, ''), 10);
+  return Number.isFinite(n) ? clamp(n, 0, MAX_BALANCE) : 0;
+}
+
+function join(pidIn, rawName, rawBalance) {
   const name = cleanName(rawName);
   if (!name) return { status: 400, error: 'Bir isim yaz.' };
   let pid = String(pidIn || '');
@@ -338,7 +368,7 @@ function join(pidIn, rawName) {
   let p = S.players[pid];
   if (!p) {
     if (Object.keys(S.players).length >= MAX_PLAYERS) return { status: 403, error: 'Oyun dolu.' };
-    p = { id: pid, name, hand: [], offers: [], spectator: S.phase !== 'lobby', paid: false, joinedAt: Date.now() };
+    p = { id: pid, name, hand: [], offers: [], spectator: S.phase !== 'lobby', paid: false, joinedAt: Date.now(), balance0: cleanBalance(rawBalance) };
     S.players[pid] = p;
     if (S.phase === 'lobby') p.offers = newCards(OFFER_COUNT);
   } else {
@@ -423,6 +453,7 @@ function startGame() {
   S.order = G.shuffle(Array.from({ length: 90 }, (_, i) => i + 1));
   S.drawn = [];
   S.winners = { cinko1: null, cinko2: null, tombala: null };
+  S.winPids = { cinko1: [], cinko2: [], tombala: [] };
   S.phase = 'playing';
   rt.celebration = null;
   rt.nextDrawAt = Date.now() + S.settings.intervalSec * 1000;
@@ -437,6 +468,7 @@ function drawNext() {
 
   const n = S.order[S.drawn.length];
   S.drawn.push(n);
+  rt.lastDrawAt = Date.now();
   rt.nextDrawAt = Date.now() + S.settings.intervalSec * 1000;
 
   const drawnSet = new Set(S.drawn);
@@ -449,6 +481,7 @@ function drawNext() {
     const total = S.final.amounts[stage];
     const each = G.share(total, w.length);
     const list = w.map((x) => ({ name: x.name, card: x.card, cards: x.cards, amount: each }));
+    S.winPids[stage] = w.map((x) => x.pid);
     S.winners[stage] = { winners: list, prize: S.prizes[stage], total, at: S.drawn.length, number: n };
     celeb = {
       id: ++rt.celebId,
@@ -489,13 +522,18 @@ function dismissCelebration() {
 }
 
 function newRound() {
+  // Oyun oynandıysa herkesin güncel bakiyesi (giriş - kartlar + kazanç) yeni turun giriş bakiyesi olur
+  const carry = {};
+  if (S.phase !== 'lobby') for (const p of Object.values(S.players)) carry[p.id] = balanceOf(p).now;
   S.phase = 'lobby';
   S.round += 1;
   S.order = [];
   S.drawn = [];
   S.final = null;
   S.surpriseAt = [];
+  for (const p of Object.values(S.players)) if (carry[p.id] !== undefined) p.balance0 = carry[p.id];
   S.winners = { cinko1: null, cinko2: null, tombala: null };
+  S.winPids = { cinko1: [], cinko2: [], tombala: [] };
   S.settings.autoDraw = false;
   rt.celebration = null;
   for (const p of Object.values(S.players)) { p.hand = []; p.offers = []; p.spectator = false; p.paid = false; }
@@ -577,19 +615,31 @@ function sanitizeBackup(d) {
     const hand = take(p.hand, 6);
     const offers = take(st.phase === 'lobby' ? p.offers : [], 12);
     if (!hand || !offers) return { error: 'Kayıttaki kartlar geçersiz.' };
-    st.players[id] = { id, name, hand, offers, spectator: !!p.spectator, paid: !!p.paid, joinedAt: isInt(p.joinedAt, 0, 1e15) ? p.joinedAt : Date.now() };
+    st.players[id] = {
+      id, name, hand, offers, spectator: !!p.spectator, paid: !!p.paid, joinedAt: isInt(p.joinedAt, 0, 1e15) ? p.joinedAt : Date.now(),
+      balance0: isInt(p.balance0, -1e9, 1e9) ? p.balance0 : 0,
+    };
   }
+  st.settings.callerId = typeof se.callerId === 'string' && st.players[se.callerId] ? se.callerId : '';
 
   // kazananlar ve kilitlenen havuz
   const w = d.winners && typeof d.winners === 'object' ? d.winners : {};
   for (const k of G.STAGES) {
     const x = w[k];
     if (!x || typeof x !== 'object' || !Array.isArray(x.winners) || x.winners.length > MAX_PLAYERS) continue;
-    const list = x.winners.map((y) => ({
-      name: cleanName(y && y.name), card: isInt(y && y.card, 1, 6) ? y.card : 1, cards: isInt(y && y.cards, 1, 6) ? y.cards : 1,
-      amount: isInt(y && y.amount, 0, 1e9) ? y.amount : 0,
-    })).filter((y) => y.name);
+    const wp = d.winPids && Array.isArray(d.winPids[k]) ? d.winPids[k] : [];
+    const list = [], pids = [];
+    x.winners.forEach((y, i) => {
+      const name = cleanName(y && y.name);
+      if (!name) return;
+      // kazananın oyuncu kimliği: kayıttan, yoksa ya da geçersizse addan bulunur
+      let pid = typeof wp[i] === 'string' && st.players[wp[i]] ? wp[i] : '';
+      if (!pid) { const f = Object.values(st.players).find((q) => nameKey(q.name) === nameKey(name)); pid = f ? f.id : ''; }
+      list.push({ name, card: isInt(y.card, 1, 6) ? y.card : 1, cards: isInt(y.cards, 1, 6) ? y.cards : 1, amount: isInt(y.amount, 0, 1e9) ? y.amount : 0 });
+      pids.push(pid);
+    });
     if (!list.length) continue;
+    st.winPids[k] = pids;
     st.winners[k] = {
       winners: list, prize: typeof x.prize === 'string' ? cleanText(x.prize) : '', total: isInt(x.total, 0, 1e9) ? x.total : 0,
       at: isInt(x.at, 0, 90) ? x.at : 0, number: isInt(x.number, 0, 90) ? x.number : 0,
@@ -631,6 +681,7 @@ function resetAll() {
 function kick(pid) {
   if (!S.players[pid]) return { status: 404, error: 'Oyuncu bulunamadı.' };
   delete S.players[pid];
+  if (S.settings.callerId === pid) S.settings.callerId = '';
   save(); broadcast();
   return { status: 200 };
 }
@@ -643,9 +694,49 @@ function setPaid(pid, paid) {
   return { status: 200 };
 }
 
+// Çekiliş yöntemi: 'host' (sunucu çeker), 'player' (seçilen oyuncu çeker), 'auto' (sayılar kendiliğinden çekilir)
+function setDrawMode(mode, pid) {
+  if (mode === 'player') {
+    if (!S.players[pid]) return { status: 404, error: 'Oyuncu bulunamadı.' };
+    S.settings.callerId = pid;
+    S.settings.autoDraw = false;
+  } else if (mode === 'auto') {
+    S.settings.callerId = '';
+    setAuto(true);
+  } else if (mode === 'host') {
+    S.settings.callerId = '';
+    S.settings.autoDraw = false;
+  } else {
+    return { status: 400, error: 'Geçersiz çekiliş yöntemi.' };
+  }
+  save(); broadcast();
+  return { status: 200 };
+}
+
+// Seçilen oyuncunun telefonundaki SAYI ÇEK düğmesi
+function playerDraw(pid) {
+  const p = S.players[String(pid || '')];
+  if (!p) return { status: 404, error: 'Oyuncu bulunamadı.' };
+  if (!S.settings.callerId || S.settings.callerId !== p.id) return { status: 403, error: 'Sayıyı çekme sırası sende değil.' };
+  if (S.settings.autoDraw) return { status: 409, error: 'Otomatik çekiliş açık, sayılar kendiliğinden çekiliyor.' };
+  if (S.phase !== 'playing') return { status: 409, error: S.phase === 'lobby' ? 'Oyun henüz başlamadı.' : 'Oyun bitti.' };
+  if (Date.now() - rt.lastDrawAt < PLAYER_DRAW_GAP_MS) return { status: 429, error: 'Az önce sayı çekildi, bir saniye bekle.' };
+  return drawNext();
+}
+
+// Sunucu, yanlış yazılan giriş bakiyesini düzeltebilir
+function setBalance(pid, value) {
+  const p = S.players[pid];
+  if (!p) return { status: 404, error: 'Oyuncu bulunamadı.' };
+  if (!Number.isFinite(+value)) return { status: 400, error: 'Geçerli bir tutar yaz.' };
+  p.balance0 = clamp(Math.round(+value), -MAX_BALANCE, MAX_BALANCE);
+  save(); broadcast();
+  return { status: 200 };
+}
+
 function setAuto(on) {
   S.settings.autoDraw = !!on;
-  if (on) rt.nextDrawAt = Date.now() + 1500;
+  if (on) { S.settings.callerId = ''; rt.nextDrawAt = Date.now() + 1500; }   // otomatikte çekiliş kimseye bağlı değildir
 }
 
 function applySettings(b) {
@@ -766,7 +857,8 @@ async function handle(req, res) {
   let b;
   try { b = await readBody(req); } catch (e) { return json(res, 400, { error: 'Geçersiz istek.' }); }
 
-  if (p === '/api/join') return reply(res, join(b.pid, b.name));
+  if (p === '/api/join') return reply(res, join(b.pid, b.name, b.balance));
+  if (p === '/api/draw') return reply(res, playerDraw(b.pid));
   if (p === '/api/refresh') return reply(res, refreshOffers(b.pid));
   if (p === '/api/pick') return reply(res, pickCard(b.pid, b.cardId));
   if (p === '/api/drop') return reply(res, dropCard(b.pid, b.cardId));
@@ -786,6 +878,8 @@ async function handle(req, res) {
       case '/api/host/reset': return reply(res, resetAll());
       case '/api/host/kick': return reply(res, kick(b.pid));
       case '/api/host/paid': return reply(res, setPaid(b.pid, b.paid));
+      case '/api/host/drawmode': return reply(res, setDrawMode(b.mode, b.pid));
+      case '/api/host/balance': return reply(res, setBalance(b.pid, b.balance));
       case '/api/host/restore': return reply(res, restoreBackup(b));
       default: return json(res, 404, { error: 'Bilinmeyen işlem.' });
     }

@@ -114,11 +114,11 @@ async function proxyAndPin() {
 
 async function backupRestore() {
   let srv = await startServer({}, 'a');
-  let backup, boot1, hands;
+  let backup, boot1, hands, drawnCount, balances;
   try {
     const pids = ['pidAAAAAAAA1', 'pidBBBBBBBB2', 'pidCCCCCCCC3'];
     const names = ['Ayşe', 'Mert', 'Ece'];
-    for (let i = 0; i < 3; i++) assert.strictEqual((await post(srv, '/api/join', { pid: pids[i], name: names[i] })).status, 200);
+    for (let i = 0; i < 3; i++) assert.strictEqual((await post(srv, '/api/join', { pid: pids[i], name: names[i], balance: 1000 * (i + 1) })).status, 200);
     for (let i = 0; i < 3; i++) {
       const me = (await readSse(srv, 'role=player&pid=' + pids[i])).data.me;
       for (let k = 0; k <= i; k++) {
@@ -129,12 +129,21 @@ async function backupRestore() {
     }
     await hostPost(srv, 'settings', { price: 200, prizes: { cinko1: 'Çikolata' } });
     assert.strictEqual((await hostPost(srv, 'start')).status, 200);
-    for (let n = 0; n < 25; n++) assert.strictEqual((await hostPost(srv, 'draw')).status, 200);
+    assert.strictEqual((await hostPost(srv, 'drawmode', { mode: 'player', pid: pids[1] })).status, 200);
+    // 1. çinko çıkana kadar çek (kazanç bakiyeye yazılmış olmalı)
+    let pubNow;
+    do {
+      assert.strictEqual((await hostPost(srv, 'draw')).status, 200);
+      pubNow = (await readSse(srv, 'role=tv')).data.pub;
+    } while (!pubNow.winners.cinko1);
+    drawnCount = pubNow.drawn.length;
     await hostPost(srv, 'dismiss');
     const hs = await readSse(srv, 'role=host&pin=654321');
     backup = hs.data.host.backup;
     boot1 = hs.data.pub.boot;
-    assert.strictEqual(backup.drawn.length, 25);
+    balances = hs.data.host.players.map((p) => ({ name: p.name, balance: p.balance }));
+    assert.ok(balances.some((b) => b.balance.won > 0), 'kazanan oyuncunun bakiyesine ödül eklenmeli');
+    assert.strictEqual(backup.drawn.length, drawnCount);
     assert.strictEqual(Object.keys(backup.players).length, 3);
     assert.strictEqual(hs.data.pub.money.pot, (1 + 2 + 3) * 200);
     hands = {};
@@ -177,6 +186,8 @@ async function backupRestore() {
     assert.strictEqual(after.pub.money.pot, 1200);
     assert.strictEqual(after.pub.prizes.cinko1, 'Çikolata');
     assert.strictEqual(after.pub.settings.autoDraw, false);
+    assert.strictEqual(after.pub.caller, 'Mert', 'sayıyı çeken oyuncu yedekten geri gelmeli');
+    assert.deepStrictEqual(after.host.players.map((p) => ({ name: p.name, balance: p.balance })), balances, 'bakiyeler (giriş, kart, kazanç) aynı kalmalı');
     for (const id of Object.keys(hands)) {
       const me = (await readSse(srv, 'role=player&pid=' + id)).data.me;
       assert.ok(me, 'oyuncu geri gelmeli');
@@ -185,10 +196,29 @@ async function backupRestore() {
     // oyun kaldığı yerden devam eder: sıradaki sayı, kayıttaki sıranın 26. sayısı
     const next = await hostPost(srv, 'draw');
     assert.strictEqual(next.status, 200);
-    assert.strictEqual(next.json.number, backup.order[25], 'çekiliş kaldığı yerden sürmeli');
+    assert.strictEqual(next.json.number, backup.order[drawnCount], 'çekiliş kaldığı yerden sürmeli');
 
     // devam eden oyunun üstüne tekrar yükleme yapılamaz
     assert.strictEqual((await hostPost(srv, 'restore', { backup })).status, 409);
+  } finally { await kill(srv); }
+
+  // kazananların kimlik kaydı (winPids) yoksa ya da bozuksa, bakiye kazananın adından yeniden bulunur;
+  // bozuk bakiye ve çekici değerleri temizlenir
+  srv = await startServer({}, 'c-' + Date.now());
+  try {
+    const b2 = JSON.parse(JSON.stringify(backup));
+    delete b2.winPids;
+    for (const id of Object.keys(b2.players)) b2.players[id].balance0 = id === 'pidAAAAAAAA1' ? 'çok' : b2.players[id].balance0;
+    b2.settings.callerId = 'yokyokyokyokyok';
+    assert.strictEqual((await hostPost(srv, 'restore', { backup: b2 })).status, 200);
+    const h2 = (await readSse(srv, 'role=host&pin=654321')).data;
+    assert.strictEqual(h2.pub.caller, '', 'olmayan çekici temizlenmeli');
+    const ayse = h2.host.players.find((p) => p.name === 'Ayşe').balance;
+    assert.strictEqual(ayse.entry, 0, 'bozuk giriş bakiyesi 0 olmalı');
+    for (const want of balances.filter((b) => b.name !== 'Ayşe')) {
+      assert.deepStrictEqual(h2.host.players.find((p) => p.name === want.name).balance, want.balance, 'kazanç ad üzerinden bulunmalı: ' + want.name);
+    }
+    assert.strictEqual(ayse.won, balances.find((b) => b.name === 'Ayşe').balance.won);
   } finally { await kill(srv); }
   console.log('  yedekten geri yükleme tamam');
 }
