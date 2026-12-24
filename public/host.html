@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunucu paneli · 2027 Yılbaşı Tombalası</title>
+<meta name="claude:search" content="Yılbaşı tombalasını yöneten kişinin paneli: kart ücreti seçimi, ödül havuzu hesabı, oyuncu listesi ve ödeme takibi, sayı çekme, otomatik çekiliş, sürpriz kutusu, sesli anons.">
+<link rel="stylesheet" href="/theme.css">
+<style>
+#sayfa { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 14px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 6px; }
+header h1 { font-family: var(--slab); font-weight: 400; font-size: 22px; margin: 0; }
+header h1 b { color: var(--altin); font-weight: 400; }
+section.kart { margin-top: 14px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .22); border-radius: 16px; padding: 14px; }
+h2 { font-family: var(--slab); font-weight: 400; font-size: 19px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 14px 0 6px; opacity: .85; }
+.not { font-size: 13px; opacity: .85; line-height: 1.45; }
+.chips { display: flex; flex-wrap: wrap; }
+.chip { margin: 0 8px 8px 0; font: 800 16px var(--sans); color: #fff; background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .3); border-radius: 12px; padding: 9px 14px; cursor: pointer; }
+.chip.on { background: var(--altin); color: var(--murekkep); border-color: var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); }
+.chip small { display: block; font-weight: 700; font-size: 11px; opacity: .8; }
+.alan { font: 700 16px var(--sans); color: var(--murekkep); background: var(--kagit); border: 3px solid var(--murekkep); border-radius: 12px; padding: 9px 12px; width: 100%; }
+.iki { display: flex; }
+.iki > * { flex: 1; margin-right: 8px; }
+.iki > *:last-child { margin-right: 0; }
+.etiket { font-size: 13px; font-weight: 800; margin: 0 0 4px; display: block; opacity: .9; }
+.sat { display: flex; align-items: center; justify-content: space-between; }
+.onizle { background: var(--kagit); color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 12px; box-shadow: 0 4px 0 var(--murekkep); padding: 10px 12px; margin-top: 12px; font-weight: 800; }
+.onizle .u { display: flex; margin-top: 8px; }
+.onizle .u div { flex: 1; text-align: center; background: #f4efe0; border-radius: 8px; padding: 6px 2px; margin-right: 6px; font-size: 13px; }
+.onizle .u div:last-child { margin-right: 0; }
+.onizle .u b { display: block; font-family: var(--slab); font-weight: 400; font-size: 20px; }
+.anahtar { display: flex; align-items: center; justify-content: space-between; font-weight: 800; margin-top: 10px; }
+.anahtar input { width: 52px; height: 30px; appearance: none; -webkit-appearance: none; background: rgba(255, 255, 255, .25); border-radius: 99px; border: 2px solid var(--murekkep); position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.anahtar input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--murekkep); transition: left .15s; }
+.anahtar input:checked { background: #6fdc9f; }
+.anahtar input:checked::after { left: 24px; }
+
+#linkler .l { display: flex; align-items: center; margin-bottom: 8px; }
+#linkler .l code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgba(0, 0, 0, .25); border-radius: 8px; padding: 8px 10px; font-size: 14px; margin: 0 8px; }
+#linkler .l span { font-weight: 800; width: 84px; flex: none; font-size: 14px; }
+#qr { width: 190px; height: 190px; margin: 10px auto 0; background: #fff; border: 4px solid var(--murekkep); border-radius: 14px; padding: 6px; box-shadow: 0 5px 0 var(--murekkep); }
+#qr svg { display: block; width: 100%; height: 100%; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 800; }
+details ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+
+#buyuk { text-align: center; }
+#bigNo { font-family: var(--slab); font-size: 88px; line-height: 1; color: var(--altin); text-shadow: 0 5px 0 var(--murekkep); }
+#bigWords { font-family: var(--slab); font-size: 24px; margin-top: 2px; }
+#drawBtn { width: 100%; font-size: 26px; padding: 20px; margin-top: 14px; }
+.btnSat { display: flex; flex-wrap: wrap; margin-top: 12px; }
+.btnSat .btn { margin: 0 8px 10px 0; }
+#recent { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.mini { width: 34px; height: 34px; margin: 0 4px 6px; border-radius: 50%; border: 2px solid var(--murekkep); font-family: var(--slab); font-size: 14px; color: var(--murekkep); display: flex; align-items: center; justify-content: center; }
+#sum { margin-top: 8px; font-weight: 700; font-size: 14px; line-height: 1.5; }
+
+.oy { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+.oy:last-child { border-bottom: 0; }
+.oy .ad { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oy .ad small { display: block; font-weight: 600; opacity: .75; font-size: 12px; }
+.oy .btn { margin-left: 8px; }
+#toast { position: fixed; z-index: 50; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--kirmizi); border: 3px solid var(--murekkep); border-radius: 12px; font-weight: 800; padding: 10px 16px; max-width: 92vw; }
+
+#gate { position: relative; z-index: 1; max-width: 360px; margin: 0 auto; padding: 90px 20px; text-align: center; }
+#gate h1 { font-family: var(--slab); font-weight: 400; font-size: 30px; margin: 0 0 6px; }
+#gate .alan { text-align: center; font-size: 28px; letter-spacing: .3em; margin-top: 16px; box-shadow: 0 5px 0 var(--murekkep); }
+#gate .btn { width: 100%; margin-top: 16px; }
+.hata { color: #ffd1cc; font-weight: 800; min-height: 22px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<canvas id="kar"></canvas>
+
+<div id="gate" class="hide">
+  <div class="yil" style="font-size:64px">2027</div>
+  <h1>Sunucu paneli</h1>
+  <div class="not">Sunucuyu kurarken belirlediğin PIN'i yaz (bilgisayarda çalıştırıyorsan terminalde yazar).</div>
+  <form id="pinForm"><input class="alan" id="pin" inputmode="numeric" maxlength="24" autocomplete="off" aria-label="PIN"><button class="btn" type="submit">Giriş</button></form>
+  <div class="hata" id="pinHata" role="alert"></div>
+</div>
+
+<div id="sayfa" class="hide">
+  <header>
+    <h1>Sunucu paneli <b>2027</b></h1>
+    <div><span class="pill" id="faz"></span> <button class="btn small paper" id="sesBtn" type="button"></button></div>
+  </header>
+
+  <section class="kart hide" id="geriYukle">
+    <h2>Oyun kaydı bulundu</h2>
+    <div class="not" id="geriYukleYazi"></div>
+    <div class="btnSat">
+      <button class="btn" id="geriYukleBtn" type="button">Geri yükle</button>
+      <button class="btn small paper" id="geriYoksayBtn" type="button">Yoksay</button>
+    </div>
+  </section>
+
+  <section class="kart hide" id="secCek">
+    <h2>Çekiliş</h2>
+    <div id="buyuk"><div class="not">Okunacak sayı</div><div id="bigNo">?</div><div id="bigWords"></div></div>
+    <button class="btn" id="drawBtn" type="button">SAYI ÇEK</button>
+    <div class="btnSat">
+      <button class="btn small paper" id="surpBtn" type="button">🎁 Sürpriz kutusunu aç</button>
+      <button class="btn small paper" id="skipBtn" type="button">Kutlamayı geç</button>
+      <button class="btn small red" id="finishBtn" type="button">Oyunu bitir</button>
+    </div>
+    <div id="recent"></div>
+    <div id="sum"></div>
+  </section>
+
+  <section class="kart" id="linkler">
+    <h2>Oyuncular nasıl girer?</h2>
+    <div class="l"><span>Oyuncu</span><code id="uJoin"></code><button class="btn small paper" data-kopya="uJoin" type="button">Kopyala</button></div>
+    <div class="l"><span>Büyük ekran</span><code id="uTv"></code><button class="btn small paper" data-kopya="uTv" type="button">Kopyala</button></div>
+    <div class="btnSat"><a class="btn small" id="tvAc" href="/tv" target="_blank" rel="noopener" style="text-decoration:none">Büyük ekranı bu cihazda aç</a></div>
+    <div id="qr" title="Oyuncular bu QR'ı okutabilir"></div>
+    <div class="not" style="text-align:center;margin-top:8px">Bu QR'ı telefonunun ekranından da okutabilirler.</div>
+    <details>
+      <summary>Televizyona bağlayamıyorsan</summary>
+      <ol>
+        <li>Akıllı TV'nin tarayıcısını aç, yukarıdaki <b>Büyük ekran</b> adresini yaz.</li>
+        <li>Telefonunu ya da bilgisayarını TV'ye yansıt (Chromecast, AirPlay, Miracast), büyük ekran sayfasını yansıt.</li>
+        <li>Hiçbiri olmazsa tableti ya da laptopu odanın ortasına koy, büyük ekranı aç, <b>Sade mod</b>a geç: sayı ekranı kaplar.</li>
+        <li>Sayıları sesli okutmak için bir cihazda (ör. bu telefonda) <b>Sesli anons</b>ı aç. Aynı anda birden çok cihazda açık olursa yankı yapar.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="kart" id="secKur">
+    <h2>Kart ücreti ve ödüller</h2>
+    <span class="etiket">Kart başına ücret</span>
+    <div class="chips" id="priceChips"></div>
+    <div id="ozelKutu" class="hide" style="margin-bottom:10px"><span class="etiket">Özel tutar (₺)</span><input class="alan" id="priceCustom" type="number" min="1" max="100000" inputmode="numeric"></div>
+    <span class="etiket">Ödül dağılımı</span>
+    <div class="chips" id="splitChips"></div>
+    <div class="iki">
+      <div><span class="etiket">Kişi başı en fazla kart</span><select class="alan" id="maxCards"></select></div>
+      <div><span class="etiket">Çekiliş hızı</span><select class="alan" id="interval"></select></div>
+    </div>
+    <label class="anahtar"><span>Sürpriz kutuları (3 kez açılır)</span><input type="checkbox" id="surp"></label>
+    <label class="anahtar"><span>Otomatik çekiliş (sayıları kendisi çeker)</span><input type="checkbox" id="auto"></label>
+    <details>
+      <summary>Ek hediye yazıları (isteğe bağlı)</summary>
+      <div style="margin-top:8px">
+        <span class="etiket">1. Çinko hediyesi</span><input class="alan" id="g1" maxlength="60" placeholder="ör. Çikolata kutusu" style="margin-bottom:8px">
+        <span class="etiket">2. Çinko hediyesi</span><input class="alan" id="g2" maxlength="60" placeholder="ör. Yılbaşı kupası" style="margin-bottom:8px">
+        <span class="etiket">Tombala hediyesi</span><input class="alan" id="g3" maxlength="60" placeholder="ör. Büyük hediye">
+      </div>
+    </details>
+    <div class="onizle" id="onizle"></div>
+    <div class="not" id="onizleNot" style="margin-top:8px"></div>
+  </section>
+
+
+  <section class="kart">
+    <div class="sat"><h2 style="margin:0">Oyuncular <span id="oySay"></span></h2><span class="pill gold hide" id="kasa"></span></div>
+    <div id="players" style="margin-top:8px"></div>
+  </section>
+
+  <section class="kart">
+    <button class="btn" id="startBtn" type="button" style="width:100%;font-size:22px;padding:18px">Oyunu başlat</button>
+    <div class="btnSat hide" id="bitis">
+      <button class="btn" id="yeniBtn" type="button">Yeni tur (aynı oyuncular)</button>
+    </div>
+    <div class="btnSat"><button class="btn small red" id="sifirBtn" type="button">Her şeyi sıfırla</button></div>
+    <div class="not">Sıfırlamak oyuncuları ve kartları siler. Ayarlar kalır.</div>
+  </section>
+</div>
+<div id="toast" class="hide"></div>
+
+<script src="/qrcode.js"></script>
+<script src="/common.js"></script>
+<script src="/fx.js"></script>
+<script>
+(function () {
+  var $ = TB.$, el = TB.el;
+  var DEC = ['#f04a3c', '#f58a1f', '#ffd23f', '#9bd13d', '#1fa37a', '#22b6c8', '#4b86f5', '#8b55d9', '#ee5aa6'];
+  var PRICES = [0, 50, 100, 200, 500];
+  var SPLITS = [
+    { key: 'klasik', label: 'Klasik', sub: '20 / 30 / 50', v: { cinko1: 20, cinko2: 30, tombala: 50 } },
+    { key: 'buyuk', label: 'Tombalaya yüklen', sub: '10 / 20 / 70', v: { cinko1: 10, cinko2: 20, tombala: 70 } },
+    { key: 'esit', label: 'Eşit', sub: '33 / 33 / 34', v: { cinko1: 33, cinko2: 33, tombala: 34 } },
+  ];
+  var pin = '', pub = null, host = null, es = null, customOpen = false, armedReset = 0, built = false;
+
+  FX.snow($('kar'), 30);
+  TB.bindSoundButton($('sesBtn'), { on: '🔊 Sesli anons açık', off: '🔈 Sesli anons' });
+
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add('hide'); }, 2800); }
+  function api(path, body) {
+    return TB.post('/api/host/' + path, body || {}, pin).then(function (r) { if (!r.ok) toast(r.data.error || 'Bir şey ters gitti.'); return r; });
+  }
+  function settings(patch) { return api('settings', patch); }
+
+  /* ---------- yedek: sunucu yeniden başlarsa oyunu geri yükle ---------- */
+  var Yedek = (function () {
+    var KEY = 'tombala.yedek', ignoreBoot = '', bekliyor = false, timer = null;
+    function oku() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+    function kartSayisi(b) { var n = 0; Object.keys(b.players || {}).forEach(function (k) { var p = b.players[k]; if (!p.spectator) n += (p.hand || []).length; }); return n; }
+    function sunucuKart() { return (pub.players || []).reduce(function (a, p) { return a + (p.spectator ? 0 : p.cards); }, 0); }
+    function saat(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+    function guncelle() {
+      var kayit = oku();
+      var farkliAcilis = kayit && kayit.boot !== pub.boot;
+      var sunucuTaze = pub.phase === 'lobby' && pub.drawn.length === 0;
+      var daha = kayit && kayit.backup && (kayit.backup.phase !== 'lobby' || kartSayisi(kayit.backup) > sunucuKart());
+      bekliyor = !!(farkliAcilis && sunucuTaze && daha && ignoreBoot !== pub.boot);
+      var kutu = $('geriYukle');
+      if (bekliyor) {
+        var b = kayit.backup, n = Object.keys(b.players || {}).length;
+        $('geriYukleYazi').textContent = 'Sunucu yeniden başlamış görünüyor. Saat ' + saat(kayit.t) + ' tarihli kayıtta ' + n + ' oyuncu, ' + kartSayisi(b) + ' kart ve ' + (b.drawn || []).length + ' çekilmiş sayı var. Geri yüklensin mi?';
+        kutu.classList.remove('hide');
+        return;                       // iyi kaydın üstüne boş durumu yazma
+      }
+      kutu.classList.add('hide');
+      var b2 = host && host.backup;
+      if (!b2 || !(Object.keys(b2.players || {}).length || (b2.drawn || []).length || b2.phase !== 'lobby')) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        try { localStorage.setItem(KEY, JSON.stringify({ boot: pub.boot, t: Date.now(), backup: host.backup })); } catch (e) {}
+      }, 1500);
+    }
+
+    $('geriYukleBtn').addEventListener('click', function () {
+      var kayit = oku(); if (!kayit) return;
+      api('restore', { backup: kayit.backup }).then(function (r) { if (r.ok) { ignoreBoot = pub.boot; toast('Oyun geri yüklendi.'); } });
+    });
+    $('geriYoksayBtn').addEventListener('click', function () {
+      ignoreBoot = pub.boot; try { localStorage.removeItem(KEY); } catch (e) {}
+      $('geriYukle').classList.add('hide');
+    });
+    return { guncelle: guncelle };
+  })();
+
+  /* ---------- PIN ---------- */
+  function start(p) {
+    pin = p;
+    if (es) es.close();
+    es = TB.connect({
+      role: 'host', pin: pin,
+      onState: function (d) { pub = d.pub; host = d.host; try { localStorage.setItem('tombala.pin', pin); } catch (e) {} Yedek.guncelle(); $('gate').classList.add('hide'); $('sayfa').classList.remove('hide'); TB.Sound.handle(pub); render(); },
+      onClosed: function (st) { $('sayfa').classList.add('hide'); $('gate').classList.remove('hide'); $('pinHata').textContent = st === 429 ? 'Çok fazla yanlış deneme. Birkaç dakika bekle.' : 'PIN yanlış.'; try { localStorage.removeItem('tombala.pin'); } catch (e) {} },
+    });
+  }
+  $('pinForm').addEventListener('submit', function (e) { e.preventDefault(); $('pinHata').textContent = ''; start($('pin').value.trim()); });
+  fetch('/api/local-pin').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { start(j.pin); }).catch(function () {
+    var saved = ''; try { saved = localStorage.getItem('tombala.pin') || ''; } catch (e) {}
+    if (saved) start(saved); else $('gate').classList.remove('hide');
+  });
+
+  /* ---------- iskelet (bir kez) ---------- */
+  function build() {
+    built = true;
+    PRICES.forEach(function (v) {
+      $('priceChips').appendChild(el('button', { class: 'chip', type: 'button', 'data-v': String(v), text: v ? v + ' ₺' : 'Ücretsiz', onclick: function () { customOpen = false; settings({ price: v }); } }));
+    });
+    $('priceChips').appendChild(el('button', { class: 'chip', type: 'button', id: 'ozelChip', text: 'Özel', onclick: function () { customOpen = true; render(); $('priceCustom').focus(); } }));
+    SPLITS.forEach(function (s) {
+      $('splitChips').appendChild(el('button', { class: 'chip', type: 'button', 'data-k': s.key, onclick: function () { settings({ split: s.v }); } }, s.label, el('small', { text: s.sub })));
+    });
+    var mc = $('maxCards'); for (var i = 1; i <= 6; i++) mc.appendChild(el('option', { value: String(i), text: i + ' kart' }));
+    var iv = $('interval'); [5, 8, 12, 20, 30].forEach(function (s) { iv.appendChild(el('option', { value: String(s), text: s + ' saniyede bir' })); });
+    mc.addEventListener('change', function () { settings({ maxCards: +mc.value }); });
+    iv.addEventListener('change', function () { settings({ intervalSec: +iv.value }); });
+    $('surp').addEventListener('change', function (e) { settings({ surprises: e.target.checked }); });
+    $('auto').addEventListener('change', function (e) { api('auto', { on: e.target.checked }); });
+    $('priceCustom').addEventListener('change', function (e) { var v = parseInt(e.target.value, 10); if (v > 0) settings({ price: v }); });
+    ['g1', 'g2', 'g3'].forEach(function (id) {
+      $(id).addEventListener('change', function () { settings({ prizes: { cinko1: $('g1').value, cinko2: $('g2').value, tombala: $('g3').value } }); });
+    });
+    $('startBtn').addEventListener('click', function () { api('start'); });
+    $('drawBtn').addEventListener('click', draw);
+    $('skipBtn').addEventListener('click', function () { api('dismiss'); });
+    $('surpBtn').addEventListener('click', function () { api('surprise'); });
+    $('finishBtn').addEventListener('click', function () { if (confirmTwice('finish', $('finishBtn'), 'Emin misin? Tekrar bas')) api('finish'); });
+    $('yeniBtn').addEventListener('click', function () { api('newround'); });
+    $('sifirBtn').addEventListener('click', function () { if (confirmTwice('reset', $('sifirBtn'), 'Emin misin? Tekrar bas')) api('reset'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kopya]'), function (b) {
+      b.addEventListener('click', function () {
+        var text = $(b.getAttribute('data-kopya')).textContent;
+        var done = function () { toast('Kopyalandı'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { toast(text); }); else toast(text);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.code === 'Space' && pub && pub.phase === 'playing' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); draw(); }
+    });
+  }
+
+  var armed = {};
+  function confirmTwice(key, btn, armedText) {
+    if (armed[key]) { clearTimeout(armed[key].t); btn.textContent = armed[key].orig; delete armed[key]; return true; }
+    armed[key] = { orig: btn.textContent, t: setTimeout(function () { btn.textContent = armed[key].orig; delete armed[key]; }, 3500) };
+    btn.textContent = armedText;
+    return false;
+  }
+
+  var drawing = false;
+  function draw() {
+    if (drawing) return;
+    drawing = true; $('drawBtn').disabled = true;
+    api('draw').then(function () { setTimeout(function () { drawing = false; $('drawBtn').disabled = !(pub && pub.phase === 'playing'); }, 700); });
+  }
+
+  /* ---------- çizim ---------- */
+  function sameSplit(a, b) { return a.cinko1 === b.cinko1 && a.cinko2 === b.cinko2 && a.tombala === b.tombala; }
+  function setVal(node, v) { if (document.activeElement !== node && node.value !== v) node.value = v; }
+
+  function render() {
+    if (!built) build();
+    var p = pub, st = p.settings, m = p.money, lobby = p.phase === 'lobby', playing = p.phase === 'playing', finished = p.phase === 'finished';
+
+    $('faz').textContent = lobby ? 'Hazırlık' : playing ? 'Oyun sürüyor' : 'Oyun bitti';
+    $('uJoin').textContent = host.urls.join; $('uTv').textContent = host.urls.tv;
+    $('qr').innerHTML = TB.qrSvg(host.urls.join);
+    $('tvAc').setAttribute('href', '/tv');
+
+    // ayarlar
+    $('secKur').classList.toggle('hide', !lobby);
+    var isPreset = PRICES.indexOf(st.price) >= 0;
+    Array.prototype.forEach.call($('priceChips').children, function (c) {
+      var v = c.getAttribute('data-v');
+      c.classList.toggle('on', v !== null ? (+v === st.price && !customOpen) : (!isPreset || customOpen));
+    });
+    $('ozelKutu').classList.toggle('hide', !(customOpen || !isPreset));
+    setVal($('priceCustom'), isPreset && !customOpen ? '' : String(st.price));
+    Array.prototype.forEach.call($('splitChips').children, function (c) {
+      var s = SPLITS.filter(function (x) { return x.key === c.getAttribute('data-k'); })[0];
+      c.classList.toggle('on', sameSplit(s.v, st.split));
+    });
+    setVal($('maxCards'), String(st.maxCards)); setVal($('interval'), String(st.intervalSec));
+    $('surp').checked = !!st.surprises; $('auto').checked = !!st.autoDraw;
+    setVal($('g1'), p.prizes.cinko1); setVal($('g2'), p.prizes.cinko2); setVal($('g3'), p.prizes.tombala);
+
+    var box = $('onizle'); TB.clear(box);
+    if (m.price > 0) {
+      box.appendChild(el('div', { text: m.totalCards + ' kart × ' + TB.fmt(m.price) + ' = Havuz ' + TB.fmt(m.pot) }));
+      box.appendChild(el('div', { class: 'u' },
+        el('div', null, '1. Çinko', el('b', { text: TB.fmt(m.amounts.cinko1) })),
+        el('div', null, '2. Çinko', el('b', { text: TB.fmt(m.amounts.cinko2) })),
+        el('div', null, 'Tombala', el('b', { text: TB.fmt(m.amounts.tombala) }))));
+    } else box.appendChild(el('div', { text: 'Ücretsiz oyun: ödüller yukarıdaki hediye yazılarıdır.' }));
+    var noCard = p.players.filter(function (x) { return !x.spectator && x.cards === 0; }).length;
+    $('onizleNot').textContent = (noCard ? 'Kartı olmayan ' + noCard + ' kişiye oyun başlarken 1\'er kart verilir, havuz buna göre artar. ' : '') + 'Aynı çekilişte birden çok kazanan çıkarsa ödül eşit paylaşılır.';
+
+    // çekiliş
+    $('secCek').classList.toggle('hide', lobby);
+    var n = p.last;
+    $('bigNo').textContent = n ? String(n) : '?';
+    $('bigWords').textContent = n ? TB.words(n) : 'Hazır, sayı çek';
+    $('drawBtn').disabled = !playing || drawing;
+    $('drawBtn').textContent = playing ? (p.celebration && !p.celebration.final ? 'Kutlamayı geç ve sayı çek' : 'SAYI ÇEK') : 'Oyun bitti';
+    $('skipBtn').disabled = !p.celebration; $('surpBtn').disabled = !playing; $('finishBtn').disabled = !playing;
+    var rc = $('recent'); TB.clear(rc);
+    p.drawn.slice(0, -1).slice(-14).reverse().forEach(function (x) { rc.appendChild(el('div', { class: 'mini', text: String(x), style: { background: DEC[TB.decade(x)] } })); });
+    var sum = $('sum'); TB.clear(sum);
+    sum.appendChild(el('div', { text: p.drawn.length + ' / 90 sayı çekildi' + (st.autoDraw && playing ? ' · otomatik: ' + st.intervalSec + ' sn' : '') }));
+    ['cinko1', 'cinko2', 'tombala'].forEach(function (s) {
+      var w = p.winners[s]; if (!w) return;
+      sum.appendChild(el('div', { text: '🏆 ' + p.labels[s] + ': ' + TB.joinNames(w.winners.map(function (x) { return x.name; })) + (w.total > 0 ? ' · ' + TB.fmt(w.winners[0].amount) : '') }));
+    });
+    if (playing && p.near.length) sum.appendChild(el('div', { text: '🔥 Yaklaşanlar: ' + p.near.map(function (x) { return x.name + ' (' + x.left + ' kaldı)'; }).join(', ') }));
+
+    // oyuncular ve kasa
+    var list = $('players'); TB.clear(list);
+    $('oySay').textContent = '(' + host.players.length + ')';
+    if (!host.players.length) list.appendChild(el('div', { class: 'not', text: 'Henüz kimse katılmadı. QR kodu ya da oyuncu adresini paylaş.' }));
+    var due = 0, got = 0;
+    host.players.forEach(function (pl) {
+      var cost = m.price * pl.cards; due += cost; if (pl.paid) got += cost;
+      var sub = pl.spectator ? 'izleyici' : pl.cards + ' kart' + (m.price > 0 ? ' · ' + TB.fmt(cost) : '');
+      list.appendChild(el('div', { class: 'oy' },
+        el('div', { class: 'ad' }, pl.name, el('small', { text: sub })),
+        m.price > 0 && !pl.spectator ? el('button', { class: 'btn small ' + (pl.paid ? 'green' : 'paper'), type: 'button', text: pl.paid ? 'Ödendi ✓' : 'Ödendi mi?', onclick: function () { api('paid', { pid: pl.id, paid: !pl.paid }); } }) : null,
+        el('button', { class: 'btn small red', type: 'button', text: 'Çıkar', 'aria-label': pl.name + ' oyuncusunu çıkar', onclick: function () { if (confirm(pl.name + ' oyundan çıkarılsın mı?')) api('kick', { pid: pl.id }); } })));
+    });
+    $('kasa').classList.toggle('hide', !(m.price > 0 && due > 0));
+    $('kasa').textContent = 'Toplanan ' + TB.fmt(got) + ' / ' + TB.fmt(due);
+
+    // alt düğmeler
+    $('startBtn').classList.toggle('hide', !lobby);
+    $('startBtn').disabled = host.players.length === 0;
+    $('startBtn').textContent = host.players.length ? 'Oyunu başlat (' + host.players.length + ' oyuncu)' : 'Önce oyuncular katılsın';
+    $('bitis').classList.toggle('hide', !finished);
+  }
+})();
+</script>
+</body>
+</html>
